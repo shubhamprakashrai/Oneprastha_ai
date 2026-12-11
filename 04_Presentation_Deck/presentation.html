@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentation Deck · The Elite Estate AI Growth Build Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #162319; color: #f8f6f1; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-[#d7ad6c]/25 bg-[#1f3324]">
+    <div class="max-w-6xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <a href="/"><img src="/assets/official/logo-white.png" alt="One Prastha" class="h-8 object-contain" /></a>
+        <span class="text-xs uppercase tracking-widest text-[#d7ad6c] border-l border-white/20 pl-4">
+          Candidate Presentation · ~10 Min Per Task
+        </span>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span id="slideCounter" class="px-3 py-1 rounded-full bg-white/10 text-[#d7ad6c] font-semibold">Slide 1 / 5</span>
+        <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20">← Prev</button>
+        <button onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-[#d7ad6c] text-[#1f3324] font-semibold">Next →</button>
+        <a href="/" class="px-3 py-1.5 rounded-lg border border-white/20 hover:bg-white/10">Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-6 py-8 flex items-center">
+    <div id="slideStage" class="w-full bg-[#f8f6f1] text-[#1f2421] rounded-3xl p-8 md:p-12 shadow-2xl border-2 border-[#d7ad6c]/50 min-h-[520px] flex flex-col justify-between"></div>
+  </main>
+
+  <script>
+    const SLIDES = [
+      {
+        tag: "Overview · System Thinking & Guardrails",
+        title: "One Prastha AI Growth Suite — Architecture First",
+        bullets: [
+          ["Single Source of Truth:", "Every agent (Social, CRM, Voice, Reel) reads from brand_knowledge.json containing ONLY brief & oneprastha.com facts (HRERA-PKL-SNP-785-2025, HRERA-PKL-SNP-899-2026, EOI Rs 2L/10L closing 27 Dec 2026)."],
+          ["Automated Brand Linter (guardrails.py):", "Explicitly blocks 'greens' (enforces 'gardens'), hype promises ('guaranteed returns'), and invented per-sq-yd prices before anything reaches a human."],
+          ["100% Sandbox Safety:", "Zero live social publishing, zero paid spend, zero outbound phone calls to real people."]
+        ],
+        cta: { label: "Open Master Hub →", href: "/" }
+      },
+      {
+        tag: "Task 1 · Social Media AI Agent (10 Min)",
+        title: "AI Media House + 8-DM Omnichannel Inbox + Approval Gate",
+        bullets: [
+          ["What We Built:", "1-Page Media House Blueprint (~₹9,600/mo, 13+ assets/wk, 1.5 FTE), 5-slide 1080x1350 IG Carousel generator with 3 luxury layouts & local upload, and an 8-DM Overnight Inbox across Instagram, LinkedIn & YouTube."],
+          ["Tools & Prompts:", "Gemini 3.5 Flash with strict JSON schema + system brand guardrails + Pillow 4:5 compositor + Webhook Dispatch payload for Meta Graph & LinkedIn APIs."],
+          ["What Broke & How We Fixed It:", "(1) Initial price regex missed 'Rs 1.2 lakh/sq yd' → tightened INVENTED_PRICE_PATTERN. (2) Gemini 2.5 Flash returned 404 & Gemini image models hit 429 quota → migrated text to gemini-3.5-flash and built a 3-tier image fallback using 20 verified oneprastha.com gallery/render assets."],
+          ["Next With More Time:", "Connect live n8n + Meta Graph / LinkedIn webhooks + automated weekly competitor hook scraping."]
+        ],
+        cta: { label: "Demo Task 1 Workspace →", href: "/task1/workspace" }
+      },
+      {
+        tag: "Task 2 · Landing Page + Lead CRM + AI Voice Agent (10 Min)",
+        title: "End-to-End Lead Capture → Hot/Warm/Cold Tagging → 2-Min Voice Qualifier",
+        bullets: [
+          ["What We Built:", "Verified one-page Elite Estate landing site, SQLite + auto-synced CSV Lead CRM with instant thank-you drafts, and an interactive 2-min Browser AI Voice Agent ('Aarav') + exportable Vapi JSON & webhook."],
+          ["Tools & Prompts:", "FastAPI + SQLite + Gemini 3.5 Flash-Lite structured JSON scoring + Web Speech STT/TTS + Vapi schema."],
+          ["What Broke & How We Fixed It:", "Live testing revealed gemini-3.5-flash took >25s on real-time CRM/Voice turns and timed out → switched real-time scoring & voice turns to gemini-3.5-flash-lite with a 12s HTTP timeout, cutting Voice turn latency to ~0.95s!"],
+          ["Next With More Time:", "Connect live Google Sheets / HubSpot API, WhatsApp Business template delivery, and Vapi Hindi+Hinglish barge-in tuning."]
+        ],
+        cta: { label: "Demo Task 2 CRM & Voice →", href: "/task2/crm" }
+      },
+      {
+        tag: "Task 3 · AI Reel 'Build My Holiday Ghar' (10 Min)",
+        title: "27.5s Vertical Reel: Emotional Escape → Land Ownership Within Reach",
+        bullets: [
+          ["What We Built:", "1080x1920 vertical MP4 reel with 3-sec Delhi traffic hook, calm terrace transition, official Elite Estate garden & plot renders, neural Indian-English voiceover, warm acoustic music bed, safe-zone captions, and mandatory End Card."],
+          ["Tools & Prompts:", "Nano Banana image generation for city/terrace scenes + verified oneprastha.com renders + Microsoft Neural TTS (edge-tts) + numpy ambient chord mix + FFmpeg."],
+          ["What Broke & How We Fixed It:", "Image safe-zones on Reels get covered by Instagram bottom UI → shifted captions into a high-contrast forest-gold pill inside the upper-lower safe zone (y=1260–1620) and balanced music at 30% under 125% voiceover."],
+          ["Next With More Time:", "A/B test 3-second hooks (Gurgaon balcony vs Noida coffee vs Delhi traffic) and shoot real drone footage at Sector 91 Sonipat."]
+        ],
+        cta: { label: "Play Task 3 Vertical Reel →", href: "/task3/reel" }
+      },
+      {
+        tag: "Summary · Ready for Q&A",
+        title: "Why This System Scales for One Prastha",
+        bullets: [
+          ["Guardrails Over Blind Generation:", "LLM outputs are never trusted raw — every post, DM, thank-you message, and voice turn is checked against verified HRERA & EOI rules."],
+          ["Resilient Multi-Tier Engineering:", "Graceful timeouts, deterministic fallbacks, local asset libraries, and CSV/SQLite persistence ensure zero demo failures."],
+          ["Immediate Production Path:", "Every module already emits standard webhook payloads (Meta Graph, LinkedIn, Google Sheets/CRM, Vapi) ready to flip from Sandbox to Live."]
+        ],
+        cta: { label: "Return to Hub →", href: "/" }
+      }
+    ];
+
+    let idx = 0;
+    function renderSlide() {
+      const s = SLIDES[idx];
+      document.getElementById('slideCounter').textContent = `Slide ${idx + 1} / ${SLIDES.length}`;
+      document.getElementById('slideStage').innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#a67c4d]">${s.tag}</span>
+            <h1 class="text-3xl md:text-4xl font-semibold text-[#1f3324] mt-2">${s.title}</h1>
+          </div>
+          <ul class="space-y-4 text-sm text-[#2c342e]">
+            ${s.bullets.map(([head, body]) => `
+              <li class="p-4 rounded-2xl bg-white border border-[#e5dfd3] leading-relaxed">
+                <strong class="text-[#1f3324]">${head}</strong> ${body}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="pt-6 mt-6 border-t border-[#e5dfd3] flex items-center justify-between">
+          <span class="text-xs text-[#6d6558]">Use ← / → arrow keys to navigate slides</span>
+          <a href="${s.cta.href}" class="px-5 py-2.5 rounded-xl bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold hover:bg-[#2a4530]">${s.cta.label}</a>
+        </div>
+      `;
+    }
+    function prevSlide() { idx = (idx - 1 + SLIDES.length) % SLIDES.length; renderSlide(); }
+    function nextSlide() { idx = (idx + 1) % SLIDES.length; renderSlide(); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+    renderSlide();
+  </script>
+</body>
+</html>
+

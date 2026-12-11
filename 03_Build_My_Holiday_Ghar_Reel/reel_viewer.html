@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 3 · "Build My Holiday Ghar" AI Reel | One Prastha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #f8f6f1; color: #1f2421; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="bg-[#1f3324] text-white border-b border-[#d7ad6c]/30 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <a href="/"><img src="/assets/official/logo-white.png" alt="One Prastha" class="h-8 object-contain" /></a>
+        <div class="border-l border-white/20 pl-4">
+          <div class="text-[11px] uppercase tracking-widest text-[#d7ad6c]">Task 3 · Vertical AI Reel (9:16)</div>
+          <div class="text-sm font-medium">"Build My Holiday Ghar" — We Help You Own the Land</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <a href="/presentation" class="px-3.5 py-1.5 rounded-lg bg-[#d7ad6c] text-[#1f3324] font-semibold hover:bg-[#e5be80]">Presentation Deck →</a>
+        <a href="/" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20">← Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Left: Vertical 9:16 Phone Reel Player -->
+    <section class="lg:col-span-5 flex flex-col items-center space-y-4">
+      <div class="w-full max-w-[340px] rounded-[2rem] p-3 bg-[#1f3324] border-4 border-[#d7ad6c]/60 shadow-2xl">
+        <div class="rounded-[1.4rem] overflow-hidden bg-black aspect-[9/16]">
+          <video controls playsinline class="w-full h-full object-cover" poster="/assets/official/elite-gate.webp">
+            <source src="/task3/reel-video" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+      <div class="flex gap-3 text-xs">
+        <a href="/task3/reel-video" download="build_my_holiday_ghar_reel.mp4"
+          class="px-4 py-2 rounded-xl bg-[#1f3324] text-[#d7ad6c] font-semibold hover:bg-[#2a4530]">
+          Download Reel (.mp4)
+        </a>
+        <button onclick="rebuildReel()" id="btnRebuild"
+          class="px-4 py-2 rounded-xl border border-[#1f3324]/25 text-[#1f3324] font-semibold hover:bg-white">
+          Re-render Video
+        </button>
+      </div>
+    </section>
+
+    <!-- Right: Script, Prompts & Tools Documentation -->
+    <section class="lg:col-span-7 space-y-5">
+      <div class="bg-white rounded-2xl border border-[#e5dfd3] p-6 space-y-3">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Creative Brief Alignment</span>
+        <h1 class="text-2xl font-semibold text-[#1f3324]">Story Arc: Delhi Hustle → Sonipat Gardens</h1>
+        <p class="text-xs text-[#555f58] leading-relaxed">
+          Viewers feel the city fatigue first (0–3.5s hook), transition into peaceful morning coffee overlooking open gardens (3.5–8s), discover <strong>The Elite Estate's 14 themed gardens &amp; 96 Elite Address plots</strong> (8–23s), and finish with the mandatory End Card: <em>"Build My Holiday Ghar. We help you own the land."</em>
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px] pt-1">
+          <div class="p-2.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]"><strong>Aspect:</strong> 1080×1920 (9:16)</div>
+          <div class="p-2.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]"><strong>Duration:</strong> 27.5 seconds</div>
+          <div class="p-2.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]"><strong>Voiceover:</strong> Neural TTS (en-IN)</div>
+          <div class="p-2.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]"><strong>Music:</strong> Mixed -15dB Pad</div>
+        </div>
+      </div>
+
+      <!-- Timestamped Script -->
+      <div class="bg-white rounded-2xl border border-[#e5dfd3] p-6 space-y-3">
+        <h2 class="text-lg font-semibold text-[#1f3324]">Timestamped Script &amp; Captions</h2>
+        <div class="space-y-2 text-xs">
+          <div class="p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
+            <strong class="text-[#a67c4d]">0.0–3.5s (3-Sec Hook):</strong> "Tired of renting someone else's weekend escape?" <span class="text-[#6d6558]">(AI Delhi twilight traffic scene)</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
+            <strong class="text-[#a67c4d]">3.5–8.0s (The Escape):</strong> "Close your eyes to the rush — imagine waking up in silence on land that is truly yours." <span class="text-[#6d6558]">(AI morning coffee terrace scene)</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
+            <strong class="text-[#a67c4d]">8.0–19.0s (One Prastha Reveal):</strong> "Welcome to The Elite Estate — 14 themed gardens &amp; Harmony Garden. Own a 90 to 179 sq yd plot at The Elite Address." <span class="text-[#6d6558]">(Verified oneprastha.com renders)</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
+            <strong class="text-[#a67c4d]">19.0–23.0s (Within Reach):</strong> "10,000 sq ft clubhouse · HRERA Registered · EOI till 27 Dec 2026 (Rs 2L queue / Rs 10L assured)."
+          </div>
+          <div class="p-3 rounded-xl bg-[#1f3324] text-white border border-[#d7ad6c]/40">
+            <strong class="text-[#d7ad6c]">23.0–27.5s (End Card):</strong> "Build My Holiday Ghar. We help you own the land." + CTA: Sector 91, Sonipat · DM 'GARDENS' or visit oneprastha.com
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact Prompts & Tools Used -->
+      <div class="bg-white rounded-2xl border border-[#e5dfd3] p-6 space-y-3">
+        <h2 class="text-lg font-semibold text-[#1f3324]">Prompts &amp; Tools Used</h2>
+        <div class="space-y-2.5 text-xs text-[#3b443d]">
+          <div class="p-3 rounded-xl bg-[#fcfbf8] border border-[#e5dfd3]">
+            <div class="font-semibold text-[#1f3324]">1. Visual Generation (Nano Banana + oneprastha.com Renders)</div>
+            <p class="mt-1 italic text-[#555f58]">"Vertical 9:16 photorealistic cinematic image: Delhi evening bumper-to-bumper traffic blur with warm taillights..." + "Calm Indian family member on sunlit terrace holding coffee transitioning into golden morning gardens..."</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[#fcfbf8] border border-[#e5dfd3]">
+            <div class="font-semibold text-[#1f3324]">2. AI Voiceover &amp; Audio Mix (edge-tts + numpy + FFmpeg)</div>
+            <p class="mt-1 text-[#555f58]">Indian English neural voice (<code class="bg-[#f4f1ea] px-1 rounded">en-IN-NeerjaNeural</code>) layered over synthesized warm acoustic chord bed (<code class="bg-[#f4f1ea] px-1 rounded">Cmaj9 → Am9 → Fmaj9 → G6</code>) + Pillow Ken Burns motion frames compiled to H.264 MP4.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    async function rebuildReel() {
+      const btn = document.getElementById('btnRebuild');
+      btn.textContent = 'Rendering MP4...';
+      btn.disabled = true;
+      try {
+        await fetch('/api/task3/rebuild', { method: 'POST' });
+        window.location.reload();
+      } finally {
+        btn.textContent = 'Re-render Video';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
+

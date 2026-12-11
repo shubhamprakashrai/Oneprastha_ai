@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 2 · 2-Min AI Voice Qualification Agent | One Prastha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #f8f6f1; color: #1f2421; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+    @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.12); opacity: 1; } }
+    .orb-active { animation: pulseRing 1.6s infinite ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="bg-[#1f3324] text-white border-b border-[#d7ad6c]/30 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <a href="/"><img src="/assets/official/logo-white.png" alt="One Prastha" class="h-8 object-contain" /></a>
+        <div class="border-l border-white/20 pl-4">
+          <div class="text-[11px] uppercase tracking-widest text-[#d7ad6c]">Task 2 · AI Voice Agent (Self-Test Only)</div>
+          <div class="text-sm font-medium">2-Minute Lead Qualifier · Powered by Gemini 3.5 Flash</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-emerald-200">
+          Self-Demo Mode · Zero Real Phone Calls
+        </span>
+        <a href="/task2/landing" class="px-3 py-1.5 rounded-lg border border-[#d7ad6c]/50 text-[#d7ad6c] hover:bg-white/10">Landing Page</a>
+        <a href="/task2/crm" class="px-3 py-1.5 rounded-lg border border-[#d7ad6c]/50 text-[#d7ad6c] hover:bg-white/10">Lead CRM</a>
+        <a href="/" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20">← Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-6 space-y-6">
+    <!-- Lead Selector Bar -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="text-xs font-semibold text-[#1f3324]">Select CRM Lead to Call (Test on Yourself):</label>
+        <select id="leadSelect" class="text-xs px-3 py-2 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8] min-w-[260px]"></select>
+      </div>
+      <div class="flex items-center gap-3">
+        <label class="flex items-center gap-1.5 text-xs text-[#4d564f] cursor-pointer">
+          <input id="ttsToggle" type="checkbox" checked class="accent-[#1f3324]" /> Speak AI Voice Aloud (TTS)
+        </label>
+        <button id="btnStartCall" onclick="startCall()" class="px-4 py-2 rounded-xl bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold hover:bg-[#2a4530]">
+          Start 2-Min Demo Call
+        </button>
+        <button id="btnEndCall" onclick="endAndSyncCall()" disabled class="px-4 py-2 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs font-semibold disabled:opacity-40">
+          End &amp; Sync to CRM
+        </button>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Live Voice Call Console -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-[#e5dfd3] p-6 flex flex-col justify-between space-y-4">
+        <div class="flex items-center justify-between border-b border-[#efeae0] pb-4">
+          <div class="flex items-center gap-3.5">
+            <div id="voiceOrb" class="w-12 h-12 rounded-full bg-[#1f3324] border-2 border-[#d7ad6c] flex items-center justify-center text-[#d7ad6c] font-semibold serif text-lg">
+              A
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-[#1f3324]">Aarav · One Prastha AI Advisor</div>
+              <div id="callStateLabel" class="text-[11px] text-[#6d6558]">Idle — Click "Start 2-Min Demo Call" to begin</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div id="callTimer" class="text-lg font-semibold text-[#1f3324] tabular-nums">00:00</div>
+            <div class="text-[10px] text-[#a67c4d] uppercase tracking-wider">Target ~2:00</div>
+          </div>
+        </div>
+
+        <!-- Transcript Box -->
+        <div id="transcriptBox" class="h-80 overflow-y-auto space-y-3 p-3.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3] text-xs">
+          <div class="text-[#7a7f7a] italic text-center py-12">
+            Conversation transcript will appear here. You can speak via Microphone OR type/click quick replies below.
+          </div>
+        </div>
+
+        <!-- Voice Input + Quick Replies -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span class="text-[#7a6b58] py-1">Quick Test Replies:</span>
+            <button onclick="sendQuick('Looking for around 150 sq yd plot in The Elite Address')" class="px-2.5 py-1 rounded-full bg-[#f4f1ea] hover:bg-[#e8e1d3] text-[#1f3324]">"150 sq yd plot"</button>
+            <button onclick="sendQuick('For building our family home, self-use')" class="px-2.5 py-1 rounded-full bg-[#f4f1ea] hover:bg-[#e8e1d3] text-[#1f3324]">"Self-use family home"</button>
+            <button onclick="sendQuick('Comfortable with Rs 10 lakh assured EOI')" class="px-2.5 py-1 rounded-full bg-[#f4f1ea] hover:bg-[#e8e1d3] text-[#1f3324]">"Rs 10L assured EOI"</button>
+            <button onclick="sendQuick('This Saturday 11 AM works for site visit')" class="px-2.5 py-1 rounded-full bg-[#f4f1ea] hover:bg-[#e8e1d3] text-[#1f3324]">"Saturday 11 AM visit"</button>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnMic" onclick="toggleMic()" disabled
+              class="px-3.5 py-2.5 rounded-xl border border-[#a67c4d] text-[#1f3324] text-xs font-semibold hover:bg-amber-50 disabled:opacity-40">
+              Speak (Mic)
+            </button>
+            <input id="userTextInput" type="text" disabled placeholder="Speak or type your reply and press Enter..."
+              onkeydown="if(event.key==='Enter') sendTypedTurn()"
+              class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]" />
+            <button id="btnSendTurn" onclick="sendTypedTurn()" disabled
+              class="px-4 py-2.5 rounded-xl bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold disabled:opacity-40">
+              Send
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live 4-Field Qualification Extraction -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-[#e5dfd3] p-6 space-y-5">
+        <div class="border-b border-[#efeae0] pb-3">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Real-Time Structured Extraction</span>
+          <h2 class="text-xl font-semibold text-[#1f3324] mt-0.5">4 Qualification Signals</h2>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
+            <div class="text-[10px] uppercase tracking-wider text-[#7a6b58] font-semibold">1. Plot Size (90–179 sq yd)</div>
+            <div id="extPlot" class="font-semibold text-[#1f3324] mt-1">Pending...</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
+            <div class="text-[10px] uppercase tracking-wider text-[#7a6b58] font-semibold">2. Budget / EOI Readiness</div>
+            <div id="extBudget" class="font-semibold text-[#1f3324] mt-1">Pending...</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
+            <div class="text-[10px] uppercase tracking-wider text-[#7a6b58] font-semibold">3. Self-Use vs Investment</div>
+            <div id="extPurpose" class="font-semibold text-[#1f3324] mt-1">Pending...</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
+            <div class="text-[10px] uppercase tracking-wider text-[#7a6b58] font-semibold">4. Preferred Site-Visit Time</div>
+            <div id="extVisit" class="font-semibold text-[#1f3324] mt-1">Pending...</div>
+          </div>
+        </div>
+
+        <div id="syncAlert" class="hidden rounded-xl p-4 bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1.5"></div>
+      </section>
+    </div>
+
+    <!-- Production Vapi / Retell Blueprint -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Production Telephony Integration</span>
+          <h2 class="text-lg font-semibold text-[#1f3324]">Vapi / Retell Assistant JSON &amp; Webhook (<code class="text-xs bg-[#f4f1ea] px-1.5 py-0.5 rounded">POST /api/task2/vapi-webhook</code>)</h2>
+        </div>
+        <button onclick="document.getElementById('vapiJsonBox').classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-lg border border-[#1f3324]/25 text-xs font-medium text-[#1f3324]">
+          Toggle Vapi JSON Config
+        </button>
+      </div>
+      <pre id="vapiJsonBox" class="hidden rounded-xl bg-[#162319] text-[#e7e5dd] p-4 text-[11px] overflow-x-auto leading-relaxed"></pre>
+    </section>
+  </main>
+
+  <script>
+    let leads = [];
+    let activeLead = null;
+    let callActive = false;
+    let transcript = [];
+    let extracted = { plot_size: '', budget: '', purpose: '', site_visit_time: '' };
+    let secondsElapsed = 0;
+    let timerHandle = null;
+    let recognition = null;
+
+    async function init() {
+      const [leadsRes, vapiRes] = await Promise.all([
+        fetch('/api/task2/leads'),
+        fetch('/api/task2/vapi-config')
+      ]);
+      leads = (await leadsRes.json()).leads || [];
+      document.getElementById('vapiJsonBox').textContent = JSON.stringify(await vapiRes.json(), null, 2);
+
+      const sel = document.getElementById('leadSelect');
+      sel.innerHTML = leads.map(l => `<option value="${l.id}">${l.name} (${l.ai_tag} · ${l.plot_size})</option>`).join('');
+
+      const params = new URLSearchParams(window.location.search);
+      const qId = params.get('lead_id');
+      if (qId && leads.some(l => l.id === qId)) sel.value = qId;
+      activeLead = leads.find(l => l.id === sel.value) || leads[0];
+      sel.onchange = () => { activeLead = leads.find(l => l.id === sel.value); };
+    }
+
+    function speakText(txt) {
+      if (!document.getElementById('ttsToggle').checked || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(txt);
+      utt.lang = 'en-IN';
+      utt.rate = 1.02;
+      window.speechSynthesis.speak(utt);
+    }
+
+    function updateFieldsUI() {
+      document.getElementById('extPlot').textContent = extracted.plot_size || 'Pending...';
+      document.getElementById('extBudget').textContent = extracted.budget || 'Pending...';
+      document.getElementById('extPurpose').textContent = extracted.purpose || 'Pending...';
+      document.getElementById('extVisit').textContent = extracted.site_visit_time || 'Pending...';
+    }
+
+    function appendMsg(role, text) {
+      transcript.push({ role, text });
+      const box = document.getElementById('transcriptBox');
+      if (transcript.length === 1) box.innerHTML = '';
+      const isAgent = role === 'Aarav';
+      box.innerHTML += `
+        <div class="flex ${isAgent ? 'justify-start' : 'justify-end'}">
+          <div class="max-w-[82%] rounded-xl px-3.5 py-2.5 ${isAgent ? 'bg-white border border-[#e5dfd3] text-[#1f2421]' : 'bg-[#1f3324] text-white'}">
+            <div class="text-[10px] font-semibold ${isAgent ? 'text-[#a67c4d]' : 'text-[#d7ad6c]'} mb-0.5">${role}</div>
+            <div class="leading-relaxed">${text}</div>
+          </div>
+        </div>
+      `;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function startCall() {
+      activeLead = leads.find(l => l.id === document.getElementById('leadSelect').value) || { id: '', name: 'Friend' };
+      callActive = true;
+      transcript = [];
+      extracted = { plot_size: '', budget: '', purpose: '', site_visit_time: '' };
+      updateFieldsUI();
+      document.getElementById('syncAlert').classList.add('hidden');
+      document.getElementById('voiceOrb').classList.add('orb-active');
+      document.getElementById('callStateLabel').textContent = `Connected (Self-Demo) with ${activeLead.name}`;
+      document.getElementById('btnStartCall').disabled = true;
+      document.getElementById('btnEndCall').disabled = false;
+      document.getElementById('btnMic').disabled = false;
+      document.getElementById('userTextInput').disabled = false;
+      document.getElementById('btnSendTurn').disabled = false;
+
+      secondsElapsed = 0;
+      clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        secondsElapsed++;
+        const m = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+        const s = String(secondsElapsed % 60).padStart(2, '0');
+        document.getElementById('callTimer').textContent = `${m}:${s}`;
+      }, 1000);
+
+      const greeting = `Namaste ${activeLead.name}! This is Aarav calling from The Elite Estate by One Prastha in Sector 91, Sonipat. Thanks for checking out our 14 themed gardens community! To match the right plot for you, what plot size are you considering — 90 to 179 sq yd in The Elite Address, or larger?`;
+      appendMsg('Aarav', greeting);
+      speakText(greeting);
+    }
+
+    async function sendUtterance(text) {
+      if (!callActive || !text.trim()) return;
+      appendMsg('Caller', text.trim());
+      document.getElementById('callStateLabel').textContent = 'Aarav is thinking...';
+      const res = await fetch('/api/task2/voice-turn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lead_name: activeLead?.name || 'Guest',
+          user_utterance: text.trim(),
+          transcript,
+          current_extracted: extracted
+        })
+      });
+      const data = await res.json();
+      extracted = data.extracted || extracted;
+      updateFieldsUI();
+      appendMsg('Aarav', data.agent_reply);
+      speakText(data.agent_reply);
+      document.getElementById('callStateLabel').textContent = `Connected (${data.provider})`;
+      if (data.call_complete) {
+        await endAndSyncCall();
+      }
+    }
+
+    function sendQuick(msg) {
+      if (!callActive) startCall();
+      setTimeout(() => sendUtterance(msg), 250);
+    }
+
+    function sendTypedTurn() {
+      const inp = document.getElementById('userTextInput');
+      const v = inp.value;
+      inp.value = '';
+      sendUtterance(v);
+    }
+
+    function toggleMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return alert('SpeechRecognition is supported in Chrome/Edge. You can also type or use Quick Test Replies.');
+      if (recognition) {
+        recognition.stop();
+        recognition = null;
+        document.getElementById('btnMic').textContent = 'Speak (Mic)';
+        return;
+      }
+      recognition = new SR();
+      recognition.lang = 'en-IN';
+      recognition.interimResults = false;
+      document.getElementById('btnMic').textContent = 'Listening...';
+      recognition.onresult = (ev) => {
+        const spoken = ev.results[0][0].transcript;
+        document.getElementById('btnMic').textContent = 'Speak (Mic)';
+        recognition = null;
+        sendUtterance(spoken);
+      };
+      recognition.onerror = () => {
+        document.getElementById('btnMic').textContent = 'Speak (Mic)';
+        recognition = null;
+      };
+      recognition.start();
+    }
+
+    async function endAndSyncCall() {
+      callActive = false;
+      clearInterval(timerHandle);
+      document.getElementById('voiceOrb').classList.remove('orb-active');
+      document.getElementById('btnStartCall').disabled = false;
+      document.getElementById('btnEndCall').disabled = true;
+      document.getElementById('btnMic').disabled = true;
+      document.getElementById('userTextInput').disabled = true;
+      document.getElementById('btnSendTurn').disabled = true;
+      document.getElementById('callStateLabel').textContent = 'Call ended & synced to CRM';
+
+      if (activeLead?.id) {
+        const m = Math.floor(secondsElapsed / 60);
+        const s = secondsElapsed % 60;
+        const res = await fetch(`/api/task2/leads/${activeLead.id}/voice-complete`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            extracted,
+            transcript,
+            duration_label: `Qualified (${m}m ${String(s).padStart(2, '0')}s)`
+          })
+        });
+        const updated = (await res.json()).lead;
+        const box = document.getElementById('syncAlert');
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="font-semibold">CRM Updated Automatically ✓</div>
+          <div>Lead <strong>${updated.name}</strong> re-tagged as <strong>${updated.ai_tag} (${updated.ai_score}/100)</strong>.</div>
+          <a href="/task2/crm" class="inline-block mt-1 font-semibold underline text-[#1f3324]">View Updated Lead &amp; Transcript in CRM →</a>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
+

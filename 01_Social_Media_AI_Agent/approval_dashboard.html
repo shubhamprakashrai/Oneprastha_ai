@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 1 · Social Media AI Agent & Approval Queue | One Prastha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #f8f6f1; color: #1f2421; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Header -->
+  <header class="bg-[#1f3324] text-white border-b border-[#d7ad6c]/30 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <a href="/"><img src="/assets/official/logo-white.png" alt="One Prastha" class="h-8 object-contain" /></a>
+        <div class="border-l border-white/20 pl-4">
+          <div class="text-[11px] uppercase tracking-widest text-[#d7ad6c]">Task 1 · Working Slice</div>
+          <div class="text-sm font-medium">Social Media AI Agent & Human Approval Gate</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 text-xs">
+        <span id="sandbox-pill" class="px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-emerald-200 font-medium">
+          SANDBOX MODE · Zero Live Publishing
+        </span>
+        <span id="gemini-pill" class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/90">
+          Checking AI Mode...
+        </span>
+        <a href="/task1/architecture" class="px-3.5 py-1.5 rounded-lg border border-[#d7ad6c]/50 text-[#d7ad6c] hover:bg-white/10 transition">
+          1-Page Blueprint
+        </a>
+        <a href="/" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">← Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-6 space-y-6">
+    <!-- AI Engine & Brand Guardrail Controls -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+      <div>
+        <h2 class="text-sm font-semibold text-[#1f3324]">AI Engine & Brand Guardrail Controls</h2>
+        <p class="text-xs text-[#5d665f]">
+          Uses verified facts (<code class="bg-[#f4f1ea] px-1 rounded">brand_knowledge.json</code>) + 20 official One Prastha gallery/render photos.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="envKeyBadge" class="hidden text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 font-medium">
+          ✓ Gemini Connected (.env)
+        </span>
+        <input id="apiKeyInput" type="password" placeholder="Optional: Override Gemini Key"
+          class="hidden text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-[#fcfbf8] w-52 focus:outline-none focus:border-[#a67c4d]" />
+        <button id="toggleKeyBtn" onclick="document.getElementById('apiKeyInput').classList.toggle('hidden')"
+          class="text-[11px] px-2.5 py-2 rounded-lg border border-[#d9d2c4] text-[#5d665f] hover:bg-[#f4f1ea] transition">
+          Key Override
+        </button>
+        <button onclick="testGuardrailDemo()"
+          class="text-xs px-3.5 py-2 rounded-lg bg-amber-50 text-[#8c5c28] border border-amber-200 hover:bg-amber-100 font-medium transition">
+          Test Guardrail ("greens" / Fake Price)
+        </button>
+      </div>
+    </section>
+
+    <div id="guardrailAlert" class="hidden rounded-xl p-4 border text-xs"></div>
+
+    <!-- Deliverable 1: Ready-to-Post Instagram Carousel -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#efeae0] pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Deliverable 1 · Ready-to-Post Instagram Carousel</span>
+          <div class="flex flex-wrap items-center gap-2.5 mt-0.5">
+            <h2 class="text-xl font-semibold text-[#1f3324]" id="igTitle">5-Slide Luxury Carousel</h2>
+            <span id="igLayoutBadge" class="px-2.5 py-0.5 rounded-md bg-[#f4f1ea] text-[#6d6558] text-[11px]">Layout: editorial_bottom</span>
+          </div>
+        </div>
+        <span id="igStatusBadge" class="px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900">
+          Pending Approval
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Carousel Image & Local Upload -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-xl overflow-hidden border border-[#e5dfd3] bg-[#1f3324] aspect-[4/5] shadow">
+            <img id="activeSlideImg" src="/task1/carousel/slide_1.png" alt="Instagram Carousel Slide" class="w-full h-full object-cover" />
+            <div class="absolute bottom-3 right-3 flex gap-1.5">
+              <button onclick="prevSlide()" class="px-3 py-1 rounded-md bg-black/65 text-white text-xs hover:bg-black/85">←</button>
+              <button onclick="nextSlide()" class="px-3 py-1 rounded-md bg-black/65 text-white text-xs hover:bg-black/85">→</button>
+            </div>
+          </div>
+          <div id="slideThumbs" class="grid grid-cols-5 gap-1.5 mt-2.5"></div>
+
+          <!-- Local Upload Bar -->
+          <div class="mt-2.5 p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span id="slideImgSource" class="text-[#5d665f] font-medium truncate max-w-[200px]">Slide 1: official</span>
+            <div class="flex items-center gap-1.5">
+              <label class="cursor-pointer px-2.5 py-1.5 rounded-md bg-white border border-[#d9d2c4] hover:bg-[#f4f1ea] text-[#1f3324] font-semibold">
+                Upload Local Image
+                <input id="slideFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="uploadSlideImage(this)" />
+              </label>
+              <button onclick="resetSlideImage()" class="px-2.5 py-1.5 rounded-md text-[#7a6b58] hover:bg-white border border-transparent hover:border-[#d9d2c4]">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy, Regenerate & Approval Controls -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="slideMetaBox" class="p-3.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3] text-xs space-y-1"></div>
+
+          <div class="p-3.5 rounded-xl bg-[#fcfbf8] border border-[#e5dfd3] space-y-2">
+            <label class="text-[11px] font-semibold uppercase tracking-wider text-[#7a6b58]">Regenerate Fresh Copy, Photos &amp; Layout</label>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+              <select id="igImageMode" class="md:col-span-5 text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-white">
+                <option value="auto">Dynamic: Fresh Gallery Pool + Color Grade</option>
+                <option value="official">Official Renders Pool Only</option>
+              </select>
+              <input id="igAngleInput" type="text" placeholder="Topic angle (e.g. Harmony Garden & 96 plots)"
+                class="md:col-span-5 text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-white" />
+              <button onclick="regenIG()" id="btnRegenIG"
+                class="md:col-span-2 px-3 py-2 rounded-lg bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold hover:bg-[#2a4530] transition">
+                Regenerate
+              </button>
+            </div>
+          </div>
+
+          <div id="igGuardrailBox" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900"></div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-[#1f3324]">Post Caption (Editable before Approval)</label>
+              <button onclick="copyCaption()" class="text-[11px] text-[#a67c4d] hover:underline font-medium">Copy Caption + Hashtags</button>
+            </div>
+            <textarea id="igCaption" rows="6"
+              class="w-full text-xs leading-relaxed p-3 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8] focus:outline-none focus:border-[#a67c4d]"></textarea>
+            <div id="igHashtags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="pt-3 border-t border-[#efeae0] flex flex-wrap items-center justify-between gap-3">
+            <input id="igReviewerNote" type="text" placeholder="Optional reviewer note (e.g. Approved for 6 PM slot)"
+              class="flex-1 min-w-[200px] text-xs px-3 py-2 rounded-lg border border-[#d9d2c4]" />
+            <div class="flex gap-2">
+              <button onclick="decide('ig_post', 'request_edit')" class="px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs font-medium hover:bg-amber-100">
+                Request Edit
+              </button>
+              <button onclick="decide('ig_post', 'reject')" class="px-3.5 py-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-800 text-xs font-medium hover:bg-rose-100">
+                Reject
+              </button>
+              <button onclick="decide('ig_post', 'approve')" class="px-4 py-2 rounded-lg bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold hover:bg-[#2a4530] transition">
+                ✓ Approve for Sandbox Queue
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deliverable 2: Real-World Multi-DM Overnight Inbox (Post/Comment Context + Risk Triage) -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-6 shadow-sm space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#efeae0] pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Deliverable 2 · Omnichannel Overnight Inbox (Published Posts)</span>
+          <h2 class="text-xl font-semibold text-[#1f3324] mt-0.5">
+            Instagram, LinkedIn &amp; YouTube DMs (<span id="inboxCounts">8 DMs</span>)
+          </h2>
+          <p class="text-xs text-[#5d665f]">
+            These come from your <strong>already-published posts across Instagram, LinkedIn &amp; YouTube</strong> (each card shows the exact platform + source post). Safe inquiries can be bulk-approved; RERA/Price/EOI DMs hold at the Human Gate.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleSimulateBox()" class="px-3 py-2 rounded-lg border border-[#1f3324]/25 text-[#1f3324] text-xs font-medium hover:bg-[#f4f1ea]">
+            + Simulate Post DM
+          </button>
+          <button onclick="batchDraftPending()" id="btnBatchDraft" class="px-3 py-2 rounded-lg border border-[#a67c4d]/40 bg-amber-50 text-[#8a5d26] text-xs font-medium hover:bg-amber-100">
+            AI Refresh Pending (4)
+          </button>
+          <button onclick="bulkApproveSafe()" class="px-3.5 py-2 rounded-lg bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold hover:bg-[#2a4530]">
+            ✓ Bulk Approve Safe DMs Only
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Simulate New Incoming DM Bar -->
+      <div id="simulateDmBox" class="hidden rounded-xl bg-[#f9f8f4] border border-[#d9d2c4] p-4 space-y-3">
+        <div class="text-xs font-semibold text-[#1f3324]">Simulate Incoming Overnight DM / Comment-to-DM</div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <select id="simPlatform" class="md:col-span-2 text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-white">
+            <option>Instagram</option>
+            <option>LinkedIn</option>
+            <option>YouTube</option>
+          </select>
+          <input id="simHandle" type="text" value="@deepak_gurgaon_family" placeholder="@handle"
+            class="md:col-span-2 text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-white" />
+          <select id="simSource" class="md:col-span-3 text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-white">
+            <option>Comment-to-DM Trigger: 'GARDENS'</option>
+            <option>IG Carousel · Slide 3 (The Elite Address)</option>
+            <option>LinkedIn Post · 'EOI Window Till 27 Dec'</option>
+            <option>YouTube Short · Build My Holiday Ghar</option>
+            <option>Direct Profile DM</option>
+          </select>
+          <input id="simMessage" type="text" placeholder="Type buyer question (e.g., 150 sq yd plot ki RERA aur EOI details bhejo)"
+            class="md:col-span-5 text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-white" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button onclick="toggleSimulateBox()" class="px-3 py-1.5 rounded-lg text-xs text-[#6d6558]">Cancel</button>
+          <button onclick="submitSimulatedDM()" id="btnSimSubmit" class="px-4 py-1.5 rounded-lg bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold">
+            Ingest &amp; Draft Reply with Gemini
+          </button>
+        </div>
+      </div>
+
+      <!-- Platform Filter Tabs -->
+      <div id="platformFilters" class="flex flex-wrap gap-2 text-xs">
+        <button onclick="setPlatformFilter('All')" class="pf-btn px-3 py-1 rounded-full bg-[#1f3324] text-[#d7ad6c] font-medium">All Channels</button>
+        <button onclick="setPlatformFilter('Instagram')" class="pf-btn px-3 py-1 rounded-full bg-[#f4f1ea] text-[#1f3324] font-medium">Instagram</button>
+        <button onclick="setPlatformFilter('LinkedIn')" class="pf-btn px-3 py-1 rounded-full bg-[#f4f1ea] text-[#1f3324] font-medium">LinkedIn</button>
+        <button onclick="setPlatformFilter('YouTube')" class="pf-btn px-3 py-1 rounded-full bg-[#f4f1ea] text-[#1f3324] font-medium">YouTube</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Inbox Queue List (Left 5 cols) -->
+        <div class="lg:col-span-5 space-y-2 max-h-[540px] overflow-y-auto pr-1" id="dmInboxList"></div>
+
+        <!-- Active DM Inspector & Approval (Right 7 cols) -->
+        <div class="lg:col-span-7 rounded-2xl border border-[#e5dfd3] bg-[#fcfbf8] p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#efeae0] pb-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-sm text-[#1f3324]" id="dmSender">@rohit_ncr_buyer</span>
+                  <span id="dmRiskPill" class="px-2 py-0.5 rounded-full text-[10px] font-semibold"></span>
+                </div>
+                <div class="text-[11px] text-[#6d6558] mt-0.5" id="dmSourceMeta">Source: IG Carousel · Slide 5</div>
+              </div>
+              <span id="dmStatusBadge" class="px-3 py-1 rounded-full text-xs font-medium">Pending Approval</span>
+            </div>
+
+            <div class="rounded-xl bg-white border border-[#e5dfd3] p-3.5 space-y-1">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-[#a67c4d]" id="dmIntentLabel">Intent: RERA &amp; Price Skeptic</div>
+              <p id="dmIncoming" class="text-xs text-[#242a25] italic leading-relaxed"></p>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-semibold text-[#1f3324]">AI-Drafted Reply (Editable before Send)</label>
+                <button onclick="regenDM()" id="btnRegenDM" class="text-[11px] px-2.5 py-1 rounded-md bg-[#1f3324]/10 text-[#1f3324] hover:bg-[#1f3324]/20 font-medium">
+                  Regenerate This Reply
+                </button>
+              </div>
+              <textarea id="dmReplyText" rows="9"
+                class="w-full text-xs leading-relaxed p-3.5 rounded-xl border border-[#d9d2c4] bg-white focus:outline-none focus:border-[#a67c4d]"></textarea>
+            </div>
+
+            <div id="dmGuardrailBox" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900"></div>
+          </div>
+
+          <div class="pt-3 border-t border-[#efeae0] space-y-2.5">
+            <input id="dmReviewerNote" type="text" placeholder="Reviewer note (e.g. RERA IDs verified, safe to dispatch)"
+              class="w-full text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-white" />
+            <div class="flex flex-wrap gap-2 justify-end">
+              <button onclick="decide('dm_reply', 'request_edit')" class="px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs font-medium hover:bg-amber-100">
+                Request Edit
+              </button>
+              <button onclick="decide('dm_reply', 'reject')" class="px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-800 text-xs font-medium hover:bg-rose-100">
+                Reject
+              </button>
+              <button onclick="decide('dm_reply', 'approve')" class="px-4 py-2 rounded-lg bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold hover:bg-[#2a4530] transition">
+                ✓ Approve This DM (Sandbox)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Production Webhook & Channel Dispatch Bridge -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-6 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Production Integration · Instagram &amp; LinkedIn Dispatch</span>
+          <h2 class="text-lg font-semibold text-[#1f3324]">Approval Webhook Bridge (n8n / Make / Meta Graph API)</h2>
+          <p class="text-xs text-[#5d665f]">
+            When approved, the Human Gate emits a signed JSON payload to your orchestrator webhook (which triggers Meta Graph API / LinkedIn Posts API). Leave blank for safe Sandbox Dry-Run.
+          </p>
+        </div>
+        <input id="webhookUrlInput" type="url" placeholder="Optional: https://your-n8n-or-slack-webhook-url"
+          class="text-xs px-3 py-2 rounded-lg border border-[#d9d2c4] bg-[#fcfbf8] w-full md:w-80 focus:outline-none focus:border-[#a67c4d]" />
+      </div>
+      <div id="dispatchBox" class="hidden rounded-xl bg-[#162319] text-[#e7e5dd] p-4 text-[11px] space-y-2 overflow-x-auto">
+        <div id="dispatchStatus" class="text-[#d7ad6c] font-semibold"></div>
+        <pre id="dispatchPayload" class="leading-relaxed whitespace-pre-wrap"></pre>
+      </div>
+    </section>
+
+    <!-- Deliverable 3: Human Approval Audit Trail -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-6 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Deliverable 3 · Human-in-the-Loop Gate</span>
+          <h2 class="text-lg font-semibold text-[#1f3324]">Approval Audit Log &amp; Compliance Trail</h2>
+        </div>
+        <button onclick="exportAuditCSV()" class="text-xs px-3.5 py-1.5 rounded-lg border border-[#1f3324]/25 text-[#1f3324] hover:bg-[#f4f1ea] transition">
+          Download Approval Sheet (.csv)
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead>
+            <tr class="border-b border-[#e5dfd3] text-[#7a6b58]">
+              <th class="py-2 pr-4 font-medium">Timestamp</th>
+              <th class="py-2 pr-4 font-medium">Item</th>
+              <th class="py-2 pr-4 font-medium">Actor</th>
+              <th class="py-2 pr-4 font-medium">Action</th>
+              <th class="py-2 font-medium">Audit Note</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody" class="divide-y divide-[#f2ede3]"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentState = null;
+    let activeSlideIdx = 0;
+    let activeDmId = 'dm_01';
+    let platformFilter = 'All';
+
+    function setPlatformFilter(pf) {
+      platformFilter = pf;
+      document.querySelectorAll('.pf-btn').forEach(b => {
+        const match = b.textContent.startsWith(pf);
+        b.className = match
+          ? 'pf-btn px-3 py-1 rounded-full bg-[#1f3324] text-[#d7ad6c] font-medium'
+          : 'pf-btn px-3 py-1 rounded-full bg-[#f4f1ea] text-[#1f3324] font-medium';
+      });
+      renderDMInbox();
+    }
+
+    function platformBadge(platform) {
+      if (platform === 'LinkedIn') return '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 text-[9px] font-semibold">LinkedIn</span>';
+      if (platform === 'YouTube') return '<span class="px-1.5 py-0.5 rounded bg-red-100 text-red-900 text-[9px] font-semibold">YouTube</span>';
+      return '<span class="px-1.5 py-0.5 rounded bg-fuchsia-100 text-fuchsia-900 text-[9px] font-semibold">Instagram</span>';
+    }
+
+    function statusStyle(status) {
+      if (status === 'approved_sandbox_queued') return ['Approved (Queued)', 'bg-emerald-100 text-emerald-900 border border-emerald-300'];
+      if (status === 'changes_requested') return ['Changes Requested', 'bg-amber-100 text-amber-900 border border-amber-300'];
+      if (status === 'rejected') return ['Rejected', 'bg-rose-100 text-rose-900 border border-rose-300'];
+      if (status === 'blocked_by_guardrail') return ['Blocked by Guardrail', 'bg-rose-100 text-rose-900 border border-rose-400'];
+      return ['Pending Approval', 'bg-amber-50 text-amber-900 border border-amber-200'];
+    }
+
+    function renderGuardrail(elId, g) {
+      const el = document.getElementById(elId);
+      if (!g) return;
+      if (g.passed) {
+        el.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900';
+        el.innerHTML = `<strong>Brand Guardrail Passed ✓</strong> · Checked: "gardens" terminology, zero invented prices, verified HRERA IDs.`;
+      } else {
+        el.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-900';
+        el.innerHTML = `<strong>Guardrail Blocked ✕</strong><br>` + g.violations.map(v => `• ${v.detail}`).join('<br>');
+      }
+    }
+
+    function renderSlide(idx) {
+      if (!currentState?.ig_post?.slides?.length) return;
+      const slides = currentState.ig_post.slides;
+      activeSlideIdx = (idx + slides.length) % slides.length;
+      const slide = slides[activeSlideIdx];
+      const bust = Date.now();
+      document.getElementById('activeSlideImg').src = `/task1/carousel/slide_${activeSlideIdx + 1}.png?t=${bust}`;
+      document.getElementById('slideImgSource').textContent = `Slide ${activeSlideIdx + 1}: ${slide.image_source || 'official'}`;
+      document.getElementById('slideMetaBox').innerHTML = `
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-[#a67c4d]">Slide ${slide.slide_no} · ${slide.eyebrow}</div>
+        <div class="font-semibold text-[#1f3324]">${slide.headline}</div>
+        <div class="text-[#555f58]">${slide.subtext}</div>
+      `;
+      document.getElementById('slideThumbs').innerHTML = slides.map((s, i) => `
+        <button onclick="renderSlide(${i})" class="rounded-lg overflow-hidden border-2 ${i === activeSlideIdx ? 'border-[#a67c4d]' : 'border-transparent opacity-70'}">
+          <img src="/task1/carousel/slide_${i + 1}.png?t=${bust}" class="w-full aspect-[4/5] object-cover" />
+        </button>
+      `).join('');
+    }
+
+    function prevSlide() { renderSlide(activeSlideIdx - 1); }
+    function nextSlide() { renderSlide(activeSlideIdx + 1); }
+
+    function selectDM(dmId) {
+      activeDmId = dmId;
+      renderDMInbox();
+    }
+
+    function renderDMInbox() {
+      const allInbox = currentState?.dm_inbox || [];
+      if (!allInbox.length) return;
+      const inbox = platformFilter === 'All' ? allInbox : allInbox.filter(d => (d.platform || 'Instagram') === platformFilter);
+      const selected = inbox.find(d => d.id === activeDmId) || inbox[0] || allInbox[0];
+      activeDmId = selected.id;
+
+      const pendingCount = allInbox.filter(d => d.status === 'pending_approval').length;
+      const approvedCount = allInbox.filter(d => d.status === 'approved_sandbox_queued').length;
+      document.getElementById('inboxCounts').textContent = `${allInbox.length} DMs · ${pendingCount} Pending · ${approvedCount} Approved`;
+
+      document.getElementById('dmInboxList').innerHTML = inbox.map(d => {
+        const isSel = d.id === activeDmId;
+        const [stLabel, stCls] = statusStyle(d.status);
+        const riskBadge = d.risk_level === 'high_risk_human_gate'
+          ? '<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 text-[9px] font-semibold">HUMAN GATE</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[9px] font-semibold">SAFE BULK</span>';
+        return `
+          <button onclick="selectDM('${d.id}')" class="w-full text-left p-3 rounded-xl border transition ${isSel ? 'border-[#1f3324] bg-[#f4f1ea] shadow-sm' : 'border-[#e5dfd3] bg-white hover:bg-[#fcfbf8]'}">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${platformBadge(d.platform || 'Instagram')}
+                <span class="font-semibold text-xs text-[#1f3324] truncate">${d.sender_handle}</span>
+              </div>
+              ${riskBadge}
+            </div>
+            <div class="text-[10px] text-[#a67c4d] font-medium mt-0.5 truncate">${d.source_post} · ${d.received_at}</div>
+            <p class="text-[11px] text-[#555f58] mt-1 line-clamp-2">"${d.incoming_message}"</p>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-[10px] text-[#6d6558]">${d.intent_tag}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-medium ${stCls}">${stLabel}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Populate active inspector
+      document.getElementById('dmSender').textContent = selected.sender_handle;
+      document.getElementById('dmSourceMeta').textContent = `Channel: ${selected.platform || 'Instagram'} · ${selected.source_post} · ${selected.received_at}`;
+      document.getElementById('dmIntentLabel').textContent = `Intent: ${selected.intent_tag}`;
+      document.getElementById('dmIncoming').textContent = `"${selected.incoming_message}"`;
+      document.getElementById('dmReplyText').value = selected.reply_text;
+
+      const rPill = document.getElementById('dmRiskPill');
+      if (selected.risk_level === 'high_risk_human_gate') {
+        rPill.textContent = 'High Risk (RERA/Price) · Mandatory Human Review';
+        rPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-900';
+      } else {
+        rPill.textContent = 'Low Risk · Safe for Bulk Approve';
+        rPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-900';
+      }
+
+      const [dmLabel, dmCls] = statusStyle(selected.status);
+      const dmBadge = document.getElementById('dmStatusBadge');
+      dmBadge.textContent = dmLabel;
+      dmBadge.className = `px-3 py-1 rounded-full text-xs font-medium ${dmCls}`;
+      renderGuardrail('dmGuardrailBox', selected.guardrail);
+    }
+
+    function renderAll(data) {
+      currentState = data.queue;
+      const gemini = data.gemini;
+      const gPill = document.getElementById('gemini-pill');
+      const envBadge = document.getElementById('envKeyBadge');
+      const keyInput = document.getElementById('apiKeyInput');
+      if (gemini.configured) {
+        gPill.textContent = `AI: Live Gemini (${gemini.model})`;
+        envBadge.textContent = `✓ ${gemini.model} Connected (.env)`;
+        envBadge.classList.remove('hidden');
+      } else {
+        gPill.textContent = 'AI: Verified Fallback';
+        keyInput.classList.remove('hidden');
+      }
+
+      const ig = currentState.ig_post;
+      document.getElementById('igTitle').textContent = ig.title;
+      document.getElementById('igLayoutBadge').textContent = `Layout: ${ig.layout_style || 'editorial_bottom'}`;
+      document.getElementById('igCaption').value = ig.caption;
+      const [igLabel, igCls] = statusStyle(ig.status);
+      const igBadge = document.getElementById('igStatusBadge');
+      igBadge.textContent = igLabel;
+      igBadge.className = `px-3 py-1 rounded-full text-xs font-medium ${igCls}`;
+      document.getElementById('igHashtags').innerHTML = (ig.hashtags || []).map(h =>
+        `<span class="px-2 py-0.5 rounded-md bg-[#f4f1ea] text-[#1f3324] text-[11px]">${h}</span>`
+      ).join('');
+      renderGuardrail('igGuardrailBox', ig.guardrail);
+      renderSlide(activeSlideIdx);
+      renderDMInbox();
+
+      // Latest dispatch preview
+      const approvedDm = (currentState.dm_inbox || []).find(d => d.last_dispatch);
+      const latestDispatch = ig.last_dispatch || approvedDm?.last_dispatch;
+      if (latestDispatch) {
+        document.getElementById('dispatchBox').classList.remove('hidden');
+        document.getElementById('dispatchStatus').textContent = `Dispatch Result: ${latestDispatch.webhook.mode.toUpperCase()} — ${latestDispatch.webhook.detail}`;
+        document.getElementById('dispatchPayload').textContent = JSON.stringify(latestDispatch.payload, null, 2);
+      }
+
+      document.getElementById('auditTableBody').innerHTML = (currentState.audit_log || []).map(row => `
+        <tr>
+          <td class="py-2 pr-4 text-[#6d756e] whitespace-nowrap">${row.timestamp}</td>
+          <td class="py-2 pr-4 font-medium text-[#1f3324]">${row.item_id}</td>
+          <td class="py-2 pr-4">${row.actor}</td>
+          <td class="py-2 pr-4"><span class="px-2 py-0.5 rounded bg-[#f4f1ea] text-[#1f3324] font-medium">${row.action}</span></td>
+          <td class="py-2 text-[#454d47]">${row.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/task1/state');
+      renderAll(await res.json());
+    }
+
+    async function regenIG() {
+      const btn = document.getElementById('btnRegenIG');
+      btn.textContent = '...'; btn.disabled = true;
+      try {
+        const res = await fetch('/api/task1/regenerate-ig', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic_angle: document.getElementById('igAngleInput').value,
+            image_mode: document.getElementById('igImageMode').value,
+            api_key: document.getElementById('apiKeyInput').value
+          })
+        });
+        renderAll(await res.json());
+      } finally {
+        btn.textContent = 'Regenerate'; btn.disabled = false;
+      }
+    }
+
+    async function uploadSlideImage(input) {
+      if (!input.files || !input.files[0]) return;
+      const form = new FormData();
+      form.append('slide_no', String(activeSlideIdx + 1));
+      form.append('file', input.files[0]);
+      const res = await fetch('/api/task1/upload-slide-image', { method: 'POST', body: form });
+      if (!res.ok) {
+        let msg = `Upload failed (HTTP ${res.status})`;
+        try { const err = await res.json(); msg = err.detail || msg; } catch {}
+        alert(msg);
+        return;
+      }
+      input.value = '';
+      renderAll(await res.json());
+    }
+
+    async function resetSlideImage() {
+      const res = await fetch('/api/task1/reset-slide-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slide_no: activeSlideIdx + 1 })
+      });
+      renderAll(await res.json());
+    }
+
+    async function regenDM() {
+      const btn = document.getElementById('btnRegenDM');
+      btn.textContent = 'Drafting...'; btn.disabled = true;
+      try {
+        const res = await fetch('/api/task1/regenerate-dm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            dm_id: activeDmId,
+            api_key: document.getElementById('apiKeyInput').value
+          })
+        });
+        renderAll(await res.json());
+      } finally {
+        btn.textContent = 'Regenerate This Reply'; btn.disabled = false;
+      }
+    }
+
+    async function batchDraftPending() {
+      const btn = document.getElementById('btnBatchDraft');
+      btn.textContent = 'Refreshing with Gemini...'; btn.disabled = true;
+      try {
+        const res = await fetch('/api/task1/batch-draft-dms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ api_key: document.getElementById('apiKeyInput').value })
+        });
+        renderAll(await res.json());
+      } finally {
+        btn.textContent = 'AI Refresh Pending (4)'; btn.disabled = false;
+      }
+    }
+
+    async function bulkApproveSafe() {
+      const res = await fetch('/api/task1/bulk-approve-safe-dms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ webhook_url: document.getElementById('webhookUrlInput').value })
+      });
+      const data = await res.json();
+      renderAll(data);
+    }
+
+    function toggleSimulateBox() {
+      document.getElementById('simulateDmBox').classList.toggle('hidden');
+    }
+
+    async function submitSimulatedDM() {
+      const msg = document.getElementById('simMessage').value.trim();
+      if (!msg) return alert('Please type a sample buyer DM first.');
+      const btn = document.getElementById('btnSimSubmit');
+      btn.textContent = 'Drafting...'; btn.disabled = true;
+      try {
+        const res = await fetch('/api/task1/simulate-dm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            platform: document.getElementById('simPlatform').value,
+            sender_handle: document.getElementById('simHandle').value,
+            source_post: document.getElementById('simSource').value,
+            incoming_message: msg,
+            api_key: document.getElementById('apiKeyInput').value
+          })
+        });
+        const data = await res.json();
+        activeDmId = data.created_dm_id;
+        document.getElementById('simMessage').value = '';
+        document.getElementById('simulateDmBox').classList.add('hidden');
+        renderAll(data);
+      } finally {
+        btn.textContent = 'Ingest & Draft Reply with Gemini'; btn.disabled = false;
+      }
+    }
+
+    async function decide(itemKey, decision) {
+      const editedText = itemKey === 'ig_post'
+        ? document.getElementById('igCaption').value
+        : document.getElementById('dmReplyText').value;
+      const note = itemKey === 'ig_post'
+        ? document.getElementById('igReviewerNote').value
+        : document.getElementById('dmReviewerNote').value;
+      const res = await fetch('/api/task1/decide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          item_key: itemKey,
+          decision,
+          note,
+          edited_text: editedText,
+          webhook_url: document.getElementById('webhookUrlInput').value,
+          dm_id: itemKey === 'dm_reply' ? activeDmId : null
+        })
+      });
+      renderAll(await res.json());
+    }
+
+    async function testGuardrailDemo() {
+      const sampleBad = "Explore our lush 14 themed greens in Sonipat! Starting at Rs 1.45 lakh/sq yd with guaranteed returns.";
+      const res = await fetch('/api/task1/audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: sampleBad })
+      });
+      const data = await res.json();
+      const box = document.getElementById('guardrailAlert');
+      box.className = 'rounded-xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-1';
+      box.innerHTML = `
+        <div class="font-semibold">Guardrail Demo — Simulated Bad LLM Output Intercepted!</div>
+        <div><strong>Input tested:</strong> "${sampleBad}"</div>
+        <div><strong>Violations caught (${data.violations.length}):</strong> ${data.violations.map(v => `[${v.rule}] ${v.detail}`).join(' | ')}</div>
+        <div><strong>Auto-sanitized preview:</strong> "${data.sanitized_text}"</div>
+      `;
+    }
+
+    function copyCaption() {
+      const cap = document.getElementById('igCaption').value;
+      const tags = (currentState?.ig_post?.hashtags || []).join(' ');
+      navigator.clipboard.writeText(`${cap}\n\n${tags}`);
+    }
+
+    function exportAuditCSV() {
+      window.location.href = '/api/task1/export-csv';
+    }
+
+    loadState();
+  </script>
+</body>
+</html>

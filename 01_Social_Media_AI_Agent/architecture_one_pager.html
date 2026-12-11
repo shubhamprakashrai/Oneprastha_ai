@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 1 · 1-Page AI Media House Architecture | One Prastha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --forest: #1f3324;
+      --gold: #a67c4d;
+      --champagne: #d7ad6c;
+      --ivory: #f8f6f1;
+    }
+    body { font-family: 'Poppins', sans-serif; background: var(--ivory); color: #1f2421; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .page-sheet { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 12px !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Minimal Brand Header -->
+  <header class="no-print bg-[#1f3324] text-white border-b border-[#d7ad6c]/30">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/assets/official/logo-white.png" alt="One Prastha" class="h-8 object-contain" />
+        </a>
+        <span class="text-xs uppercase tracking-widest text-[#d7ad6c] border-l border-white/20 pl-4">
+          Task 1 · Media House Blueprint
+        </span>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <a href="/" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">← Hub</a>
+        <a href="/task1/workspace" class="px-3.5 py-1.5 rounded-lg bg-[#d7ad6c] text-[#1f3324] font-semibold hover:bg-[#e5be80] transition">
+          Open Working Slice & Approval Queue →
+        </a>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-[#d7ad6c]/50 text-[#d7ad6c] hover:bg-white/10 transition">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Single-Page Architecture Canvas -->
+  <main class="max-w-7xl mx-auto px-5 py-6">
+    <div class="page-sheet bg-white rounded-2xl shadow-sm border border-[#e5dfd3] p-6 md:p-8 space-y-6">
+      <!-- Title Strip -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#ece7dc] pb-5">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#a67c4d]">
+            The Elite Estate by One Prastha · Sector 91, Sonipat
+          </p>
+          <h1 class="text-2xl md:text-3xl font-semibold text-[#1f3324] mt-1">
+            Autonomous AI Media House — One-Page System Architecture
+          </h1>
+          <p class="text-xs text-[#5a635c] mt-1">
+            AI executes research, brand-safe copy, visual rendering, scheduling & overnight DM triage. Humans only review & approve.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <span class="px-3 py-1 rounded-full bg-[#1f3324]/5 text-[#1f3324] font-medium border border-[#1f3324]/15">
+            Voice: Luxury · Warm · Trustworthy
+          </span>
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-[#8a6236] font-medium border border-amber-200">
+            Rule: "Gardens", Never "Greens" · Zero Invented Prices
+          </span>
+        </div>
+      </div>
+
+      <!-- End-to-End Pipeline Flow -->
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-semibold text-[#1f3324]">1. End-to-End Agent Pipeline & Tool Connections</h2>
+          <span class="text-[11px] text-[#6b726c]">Orchestrated via n8n / FastAPI Cron + Webhooks</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-3">
+          <!-- Step 1 -->
+          <div class="rounded-xl p-3.5 bg-[#f9f8f4] border border-[#e5dfd3] flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#a67c4d]">01 · Trend Scout</span>
+              <h3 class="text-sm font-semibold text-[#1f3324] mt-1">Daily Signal Capture</h3>
+              <p class="text-[11px] text-[#555f58] mt-1.5 leading-relaxed">
+                Monitors NCR real estate queries, IG Reel hooks, HRERA buyer FAQs & competitor sentiment every 6 AM.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-[#e5dfd3] text-[10px] text-[#1f3324] font-medium">
+              Tools: Apify / Meta Graph + Google Trends → n8n
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-xl p-3.5 bg-[#f9f8f4] border border-[#e5dfd3] flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#a67c4d]">02 · Brand Writer</span>
+              <h3 class="text-sm font-semibold text-[#1f3324] mt-1">Grounded Copy & Scripts</h3>
+              <p class="text-[11px] text-[#555f58] mt-1.5 leading-relaxed">
+                Gemini 3.5 Flash reads <code class="bg-white px-1 rounded">brand_knowledge.json</code>; writes IG, YouTube & LinkedIn posts + Linter check.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-[#e5dfd3] text-[10px] text-[#1f3324] font-medium">
+              Tools: Gemini API + Guardrail Linter (blocks "greens"/fake price)
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="rounded-xl p-3.5 bg-[#f9f8f4] border border-[#e5dfd3] flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#a67c4d]">03 · Creative Studio</span>
+              <h3 class="text-sm font-semibold text-[#1f3324] mt-1">Design & Video Render</h3>
+              <p class="text-[11px] text-[#555f58] mt-1.5 leading-relaxed">
+                Combines verified <code class="bg-white px-1 rounded">oneprastha.com</code> renders with templated 4:5 carousels & 9:16 Reels.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-[#e5dfd3] text-[10px] text-[#1f3324] font-medium">
+              Tools: Pillow / Canva API + Veo/Kling + ElevenLabs/EdgeTTS + FFmpeg
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="rounded-xl p-3.5 bg-[#f9f8f4] border border-[#e5dfd3] flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#a67c4d]">04 · Overnight Triage</span>
+              <h3 class="text-sm font-semibold text-[#1f3324] mt-1">DM & Comment Drafter</h3>
+              <p class="text-[11px] text-[#555f58] mt-1.5 leading-relaxed">
+                Captures 10 PM–8 AM DMs/comments; classifies intent (Price, RERA, Visit) & drafts empathetic verified replies.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-[#e5dfd3] text-[10px] text-[#1f3324] font-medium">
+              Tools: Meta Webhook → FastAPI + Gemini + RERA Fact Store
+            </div>
+          </div>
+
+          <!-- Step 5 (HUMAN GATE) -->
+          <div class="rounded-xl p-3.5 bg-[#1f3324] text-white border-2 border-[#d7ad6c] flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#d7ad6c]">05 · Human Gate</span>
+              <h3 class="text-sm font-semibold text-white mt-1">1-Click Sign-Off</h3>
+              <p class="text-[11px] text-white/80 mt-1.5 leading-relaxed">
+                Every morning at 9:15 AM, Lead receives Slack/Sheet/Dashboard cards: <strong>Approve</strong>, <strong>Edit</strong>, or <strong>Reject</strong>. Zero auto-publish.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-white/15 text-[10px] text-[#d7ad6c] font-medium">
+              Tools: Approval Dashboard / Slack Interactive + Google Sheet Log
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="rounded-xl p-3.5 bg-[#f9f8f4] border border-[#e5dfd3] flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#a67c4d]">06 · Distribution</span>
+              <h3 class="text-sm font-semibold text-[#1f3324] mt-1">Multi-Channel Publish</h3>
+              <p class="text-[11px] text-[#555f58] mt-1.5 leading-relaxed">
+                Only approved items unlock scheduling APIs for Instagram, YouTube Shorts, LinkedIn & DM inbox dispatch.
+              </p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-[#e5dfd3] text-[10px] text-[#1f3324] font-medium">
+              Tools: Buffer / Metricool + Meta Graph + YT Data + LinkedIn API
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom 3-Column Executive Summary -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+        <!-- Column A: Human Approval & Team -->
+        <div class="rounded-xl border border-[#e5dfd3] p-4 bg-[#fcfbf8]">
+          <h3 class="text-base font-semibold text-[#1f3324] mb-2">2. Human Checkpoints & Lean Team</h3>
+          <ul class="space-y-2 text-[11.5px] text-[#3a423c]">
+            <li class="flex gap-2">
+              <span class="text-[#a67c4d] font-bold">•</span>
+              <span><strong>Mandatory Approval Gates:</strong> (1) All public posts/Reels before scheduling, (2) Any DM mentioning pricing, EOI allotment, or RERA legality, (3) Negative/complaint comments.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-[#a67c4d] font-bold">•</span>
+              <span><strong>Team Needed (1.5 FTE):</strong> <strong>1 AI Growth Lead</strong> (15–20 min/day approval + prompt tuning) + <strong>1 Part-Time Site Videographer / Brand Reviewer</strong> (shoots raw Sonipat garden clips & verifies RERA/compliance).</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-[#a67c4d] font-bold">•</span>
+              <span><strong>Escalation Rule:</strong> Buying intent ("EOI ₹10L" or "site visit") routes straight to CRM + Sales Advisor.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column B: Weekly Output -->
+        <div class="rounded-xl border border-[#e5dfd3] p-4 bg-[#fcfbf8]">
+          <h3 class="text-base font-semibold text-[#1f3324] mb-2">3. Weekly Output Cadence</h3>
+          <table class="w-full text-[11.5px] text-left">
+            <thead>
+              <tr class="border-b border-[#e5dfd3] text-[#7a6b58]">
+                <th class="pb-1.5 font-medium">Channel</th>
+                <th class="pb-1.5 font-medium">Format</th>
+                <th class="pb-1.5 font-medium text-right">Weekly</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#efeae0] text-[#2b332d]">
+              <tr>
+                <td class="py-1.5 font-medium">Instagram</td>
+                <td class="py-1.5">Carousels + Reels</td>
+                <td class="py-1.5 text-right font-semibold text-[#1f3324]">3 + 3</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 font-medium">YouTube</td>
+                <td class="py-1.5">Shorts + 1 Site Walkthrough</td>
+                <td class="py-1.5 text-right font-semibold text-[#1f3324]">3 + 1</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 font-medium">LinkedIn</td>
+                <td class="py-1.5">NCR Land / Infra Insights</td>
+                <td class="py-1.5 text-right font-semibold text-[#1f3324]">3 posts</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 font-medium">DM & Comments</td>
+                <td class="py-1.5">Overnight Draft Triage</td>
+                <td class="py-1.5 text-right font-semibold text-[#1f3324]">100% SLA</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="text-[10.5px] text-[#687069] mt-2">
+            Total: <strong>13+ assets/week</strong> + overnight reply coverage with zero manual drafting.
+          </p>
+        </div>
+
+        <!-- Column C: Monthly Tool Cost -->
+        <div class="rounded-xl border border-[#e5dfd3] p-4 bg-[#fcfbf8]">
+          <h3 class="text-base font-semibold text-[#1f3324] mb-2">4. Monthly Tool Cost (Lean Stack)</h3>
+          <table class="w-full text-[11.5px] text-left">
+            <tbody class="divide-y divide-[#efeae0] text-[#2b332d]">
+              <tr>
+                <td class="py-1.5">Gemini 3.5 Flash / Pro API</td>
+                <td class="py-1.5 text-right font-medium">~$12 (₹1,000)</td>
+              </tr>
+              <tr>
+                <td class="py-1.5">n8n Cloud / Self-hosted VPS</td>
+                <td class="py-1.5 text-right font-medium">~$20 (₹1,700)</td>
+              </tr>
+              <tr>
+                <td class="py-1.5">Canva Pro / Design Automation</td>
+                <td class="py-1.5 text-right font-medium">~$15 (₹1,250)</td>
+              </tr>
+              <tr>
+                <td class="py-1.5">AI Video + Voice (Kling/ElevenLabs)</td>
+                <td class="py-1.5 text-right font-medium">~$45 (₹3,800)</td>
+              </tr>
+              <tr>
+                <td class="py-1.5">Metricool / Buffer Scheduler</td>
+                <td class="py-1.5 text-right font-medium">~$22 (₹1,850)</td>
+              </tr>
+              <tr class="border-t-2 border-[#1f3324]/20 font-semibold text-[#1f3324]">
+                <td class="pt-2">Total Estimated Monthly Spend</td>
+                <td class="pt-2 text-right">~$114 / mo (~₹9,600)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+

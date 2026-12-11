@@ -1,0 +1,61 @@
+{
+  "developer": "One Prastha",
+  "project_name": "The Elite Estate by One Prastha",
+  "tagline": "World of Gardens",
+  "website": "https://oneprastha.com",
+  "location": "Sector 91, Sonipat, Haryana",
+  "total_size_acres": 64,
+  "phases": {
+    "the_elite_residences": {
+      "name": "The Elite Residences",
+      "size_acres": 58,
+      "rera": "HRERA-PKL-SNP-785-2025"
+    },
+    "the_elite_address": {
+      "name": "The Elite Address",
+      "size_acres": 5.7,
+      "plots_count": 96,
+      "plot_sizes_sq_yd": "90 to 179 sq yd",
+      "clubhouse_sq_ft": 10000,
+      "clubhouse_amenities": ["gym", "co-working", "cafe", "pool"],
+      "signature_garden": "Harmony Garden",
+      "rera": "HRERA-PKL-SNP-899-2026"
+    }
+  },
+  "township_features": [
+    "14 themed gardens",
+    "About 45,000 sq ft of clubhouses",
+    "Gated community with 24/7 CCTV",
+    "Milk booths",
+    "Organic farming",
+    "Wide internal RCC roads (12m to 24m)"
+  ],
+  "current_offer": {
+    "type": "Expression of Interest (EOI)",
+    "queue_amount_inr": "Rs 2 lakh for a place in the queue",
+    "assured_allotment_inr": "Rs 10 lakh for assured allotment",
+    "closing_date": "27 December 2026"
+  },
+  "target_audience": [
+    "Delhi NCR families wanting their own plot to build a home (age 32-50)",
+    "Investors looking for land appreciation"
+  ],
+  "brand_voice": {
+    "tone": ["Luxury", "Warm", "Trustworthy"],
+    "mandatory_terminology": {
+      "use": "gardens",
+      "avoid": "greens"
+    },
+    "prohibited": [
+      "Invented per-sq-yd or total plot prices",
+      "Unverified approvals or fabricated discounts",
+      "Hype or guaranteed return promises"
+    ]
+  },
+  "official_contact_public": {
+    "email": "info@oneprastha.com",
+    "phone": "+91-8100884008",
+    "office": "C-022C, Second Floor, Supermart 1, DLF Phase 4, Gurgaon 122009"
+  }
+}
+

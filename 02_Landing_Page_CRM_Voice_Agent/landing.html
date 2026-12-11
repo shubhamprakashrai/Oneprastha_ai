@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Elite Estate by One Prastha · Sector 91, Sonipat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: #f8f6f1; color: #1f2421; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Top Nav -->
+  <header class="bg-[#1f3324] text-white border-b border-[#d7ad6c]/30 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <a href="/"><img src="/assets/official/logo-white.png" alt="One Prastha" class="h-8 object-contain" /></a>
+        <nav class="hidden md:flex items-center gap-6 text-xs text-white/85 pl-4 border-l border-white/20">
+          <a href="#enclaves" class="hover:text-[#d7ad6c]">Enclaves</a>
+          <a href="#gardens" class="hover:text-[#d7ad6c]">14 Themed Gardens</a>
+          <a href="#rera" class="hover:text-[#d7ad6c]">RERA &amp; EOI</a>
+          <a href="#register" class="text-[#d7ad6c] font-semibold">Express Interest</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <a href="/task2/crm" class="px-3 py-1.5 rounded-lg border border-[#d7ad6c]/50 text-[#d7ad6c] hover:bg-white/10">Lead CRM</a>
+        <a href="/task2/voice" class="px-3 py-1.5 rounded-lg bg-[#d7ad6c] text-[#1f3324] font-semibold hover:bg-[#e5be80]">AI Voice Demo</a>
+        <a href="/" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20">← Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-[#1f3324] text-white overflow-hidden">
+    <img src="/assets/official/elite-gate.webp" alt="The Elite Estate Entrance" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-black/35 border border-[#d7ad6c]/50 text-[11px] uppercase tracking-[0.22em] text-[#d7ad6c] font-semibold">
+          Sector 91, Sonipat · 64 Acres · HRERA Registered
+        </span>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
+          A World of Gardens,<br />Crafted for Your Own Home.
+        </h1>
+        <p class="text-sm md:text-base text-white/85 max-w-2xl leading-relaxed">
+          Welcome to <strong>The Elite Estate by One Prastha</strong> — a 64-acre gated plotted township uniting 14 themed gardens, ~45,000 sq ft of clubhouses, organic farming, and 24/7 CCTV care for Delhi NCR families.
+        </p>
+        <div class="grid grid-cols-3 gap-3 pt-2 max-w-xl text-xs">
+          <div class="p-3 rounded-xl bg-black/30 border border-white/15">
+            <div class="text-[#d7ad6c] font-semibold text-base serif">14</div>
+            <div class="text-white/80">Themed Gardens</div>
+          </div>
+          <div class="p-3 rounded-xl bg-black/30 border border-white/15">
+            <div class="text-[#d7ad6c] font-semibold text-base serif">90–179 sq yd</div>
+            <div class="text-white/80">The Elite Address (96 Plots)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-black/30 border border-white/15">
+            <div class="text-[#d7ad6c] font-semibold text-base serif">27 Dec 2026</div>
+            <div class="text-white/80">EOI Window Closes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lead Form Card -->
+      <div id="register" class="lg:col-span-5 bg-white text-[#1f2421] rounded-2xl p-6 md:p-7 shadow-xl border border-[#d7ad6c]/40">
+        <div class="border-b border-[#efeae0] pb-3.5 mb-4">
+          <span class="text-[10px] uppercase tracking-widest font-semibold text-[#a67c4d]">Expression of Interest · Sandbox Demo</span>
+          <h2 class="text-2xl font-semibold text-[#1f3324] mt-0.5">Request Official Plot Brochure &amp; Visit</h2>
+          <p class="text-xs text-[#5d665f] mt-1">Auto-syncs to Lead CRM with AI qualification &amp; instant thank-you reply.</p>
+        </div>
+
+        <form id="leadForm" onsubmit="submitLead(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-[#1f3324] mb-1">Full Name *</label>
+            <input id="fName" required type="text" placeholder="e.g., Rahul &amp; Sneha Sharma"
+              class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8] focus:outline-none focus:border-[#a67c4d]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#1f3324] mb-1">Phone Number *</label>
+            <input id="fPhone" required type="tel" placeholder="+91 98XXXXXXXX (demo / your number)"
+              class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8] focus:outline-none focus:border-[#a67c4d]" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#1f3324] mb-1">Preferred Plot Size *</label>
+              <select id="fPlotSize" required class="w-full text-xs px-3 py-2.5 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]">
+                <option value="90-110 sq yd (The Elite Address)">90–110 sq yd (Elite Address)</option>
+                <option value="111-145 sq yd (The Elite Address)">111–145 sq yd (Elite Address)</option>
+                <option value="146-179 sq yd (The Elite Address)" selected>146–179 sq yd (Elite Address)</option>
+                <option value="Residences / Larger Plot Inquiry">The Elite Residences (Larger Plot)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#1f3324] mb-1">Budget / EOI Readiness *</label>
+              <select id="fBudget" required class="w-full text-xs px-3 py-2.5 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]">
+                <option value="EOI Rs 10 Lakh (Assured Allotment)">EOI Rs 10 Lakh (Assured Allotment)</option>
+                <option value="EOI Rs 2 Lakh (Priority Queue)">EOI Rs 2 Lakh (Queue Priority)</option>
+                <option value="Exploring Options / Need Advisory">Exploring Options / Need Advisory</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#1f3324] mb-1">Purpose</label>
+              <select id="fPurpose" class="w-full text-xs px-3 py-2.5 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]">
+                <option value="Self-use family home">Self-use (Build Family Home)</option>
+                <option value="Investment (land appreciation)">Investment (Land Appreciation)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#1f3324] mb-1">Preferred Visit Slot</label>
+              <input id="fVisit" type="text" placeholder="e.g., Saturday 11 AM"
+                class="w-full text-xs px-3 py-2.5 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]" />
+            </div>
+          </div>
+          <button id="submitBtn" type="submit"
+            class="w-full py-3 rounded-xl bg-[#1f3324] text-[#d7ad6c] text-xs font-semibold tracking-wide hover:bg-[#2a4530] transition">
+            Submit Interest &amp; Run AI Qualification →
+          </button>
+        </form>
+
+        <!-- Instant Confirmation + Thank You Box -->
+        <div id="formResult" class="hidden mt-4 p-4 rounded-xl bg-[#f4f1ea] border border-[#a67c4d]/40 space-y-2.5 text-xs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Enclaves Split -->
+  <section id="enclaves" class="max-w-7xl mx-auto px-6 py-12 space-y-6">
+    <div class="text-center max-w-2xl mx-auto space-y-1.5">
+      <span class="text-[11px] uppercase tracking-[0.2em] text-[#a67c4d] font-semibold">Two Distinct Enclaves · 64 Acres Total</span>
+      <h2 class="text-3xl font-semibold text-[#1f3324]">Designed Around Garden Living &amp; Clarity</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl overflow-hidden border border-[#e5dfd3] shadow-sm">
+        <img src="/assets/official/villa-2.webp" alt="The Elite Address" class="w-full h-56 object-cover" />
+        <div class="p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#a67c4d]">5.7 Acres · Limited Edition</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-[10px] font-medium">HRERA-PKL-SNP-899-2026</span>
+          </div>
+          <h3 class="text-2xl font-semibold text-[#1f3324]">The Elite Address</h3>
+          <p class="text-xs text-[#555f58] leading-relaxed">
+            An intimate enclave of just <strong>96 residential plots (90 to 179 sq yd)</strong> anchored around <strong>Harmony Garden</strong>, complete with its own <strong>10,000 sq ft private clubhouse</strong> featuring a gym, co-working lounge, cafe, and swimming pool.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl overflow-hidden border border-[#e5dfd3] shadow-sm">
+        <img src="/assets/official/centre-court.webp" alt="The Elite Residences" class="w-full h-56 object-cover" />
+        <div class="p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#a67c4d]">58 Acres · Township Heart</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-[10px] font-medium">HRERA-PKL-SNP-785-2025</span>
+          </div>
+          <h3 class="text-2xl font-semibold text-[#1f3324]">The Elite Residences</h3>
+          <p class="text-xs text-[#555f58] leading-relaxed">
+            Spanning 58 acres of master-planned plotted living with wide RCC avenues, thoughtfully curated themed gardens, water features, and community pavilions built for multi-generational Delhi NCR families.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Themed Gardens & Township Features -->
+  <section id="gardens" class="bg-white border-y border-[#e5dfd3] py-12">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6">
+        <img src="/assets/official/club-evening.webp" alt="Clubhouse Evening" class="rounded-2xl w-full h-80 object-cover shadow-sm" />
+      </div>
+      <div class="lg:col-span-6 space-y-4">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-[#a67c4d] font-semibold">Everyday Life, Thoughtfully Elevated</span>
+        <h2 class="text-3xl font-semibold text-[#1f3324]">14 Themed Gardens &amp; 45,000 Sq Ft of Clubhouses</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#3b443d]">
+          <div class="p-3.5 rounded-xl bg-[#f8f6f1] border border-[#e5dfd3]"><strong>14 Themed Gardens:</strong> Shaded avenues, Harmony Garden &amp; calm open spaces</div>
+          <div class="p-3.5 rounded-xl bg-[#f8f6f1] border border-[#e5dfd3]"><strong>~45,000 Sq Ft Clubhouses:</strong> Gym, pool, cafe, co-working &amp; community halls</div>
+          <div class="p-3.5 rounded-xl bg-[#f8f6f1] border border-[#e5dfd3]"><strong>Gated 24/7 CCTV Care:</strong> Controlled entry gates &amp; round-the-clock security</div>
+          <div class="p-3.5 rounded-xl bg-[#f8f6f1] border border-[#e5dfd3]"><strong>Organic Farming &amp; Milk Booths:</strong> Daily convenience inside the township</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RERA & EOI Transparency Footer -->
+  <section id="rera" class="max-w-7xl mx-auto px-6 py-10">
+    <div class="rounded-2xl bg-[#1f3324] text-white p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+      <div>
+        <div class="text-[#d7ad6c] uppercase tracking-wider font-semibold mb-1.5">Verified HRERA Registrations</div>
+        <p class="text-white/85">The Elite Residences: <strong>HRERA-PKL-SNP-785-2025</strong></p>
+        <p class="text-white/85 mt-1">The Elite Address: <strong>HRERA-PKL-SNP-899-2026</strong></p>
+      </div>
+      <div>
+        <div class="text-[#d7ad6c] uppercase tracking-wider font-semibold mb-1.5">Expression of Interest (EOI)</div>
+        <p class="text-white/85">• <strong>Rs 2 Lakh</strong> for a priority place in the queue</p>
+        <p class="text-white/85 mt-1">• <strong>Rs 10 Lakh</strong> for assured allotment (Closes <strong>27 Dec 2026</strong>)</p>
+      </div>
+      <div>
+        <div class="text-[#d7ad6c] uppercase tracking-wider font-semibold mb-1.5">Official Contact</div>
+        <p class="text-white/85">info@oneprastha.com · +91-8100884008</p>
+        <p class="text-white/70 mt-1">C-022C, Second Floor, Supermart 1, DLF Phase 4, Gurgaon</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    async function submitLead(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Submitting & Tagging with Gemini...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/task2/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('fName').value,
+            phone: document.getElementById('fPhone').value,
+            plot_size: document.getElementById('fPlotSize').value,
+            budget: document.getElementById('fBudget').value,
+            purpose: document.getElementById('fPurpose').value,
+            site_visit_time: document.getElementById('fVisit').value
+          })
+        });
+        const data = await res.json();
+        const lead = data.lead;
+        const tagColors = lead.ai_tag === 'Hot'
+          ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+          : (lead.ai_tag === 'Warm' ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-slate-100 text-slate-800 border-slate-300');
+
+        const box = document.getElementById('formResult');
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#1f3324]">Saved to CRM (${lead.id})</span>
+            <span class="px-2.5 py-0.5 rounded-full font-semibold border ${tagColors}">AI Tag: ${lead.ai_tag} (${lead.ai_score}/100)</span>
+          </div>
+          <p class="text-[#4d564f]"><strong>AI Reason:</strong> ${lead.ai_reason}</p>
+          <div class="p-2.5 rounded-lg bg-white border border-[#e5dfd3]">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-[#a67c4d] mb-1">Instant Thank-You Reply (Sandbox Preview)</div>
+            <p class="text-[#242a25] leading-relaxed">${lead.thank_you_reply}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/task2/crm" class="px-3 py-1.5 rounded-lg bg-white border border-[#1f3324]/25 text-[#1f3324] font-semibold">Open Lead CRM →</a>
+            <a href="/task2/voice?lead_id=${lead.id}" class="px-3 py-1.5 rounded-lg bg-[#1f3324] text-[#d7ad6c] font-semibold">Test 2-Min Voice Call →</a>
+          </div>
+        `;
+        document.getElementById('leadForm').reset();
+      } finally {
+        btn.textContent = 'Submit Interest & Run AI Qualification →';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
+
