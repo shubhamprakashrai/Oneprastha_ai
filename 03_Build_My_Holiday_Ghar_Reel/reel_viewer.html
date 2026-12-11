@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Task 3 · "Build My Holiday Ghar" AI Reel | One Prastha</title>
+  <title>Task 3 · "Build My Holiday Ghar" AI Reel Studio | One Prastha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -19,8 +19,8 @@
       <div class="flex items-center gap-4">
         <a href="/"><img src="/assets/official/logo-white.png" alt="One Prastha" class="h-8 object-contain" /></a>
         <div class="border-l border-white/20 pl-4">
-          <div class="text-[11px] uppercase tracking-widest text-[#d7ad6c]">Task 3 · Vertical AI Reel (9:16)</div>
-          <div class="text-sm font-medium">"Build My Holiday Ghar" — We Help You Own the Land</div>
+          <div class="text-[11px] uppercase tracking-widest text-[#d7ad6c]">Task 3 · AI Reel Studio (9:16)</div>
+          <div class="text-sm font-medium">"Build My Holiday Ghar" — Custom Video, Voiceover &amp; Web Photos</div>
         </div>
       </div>
       <div class="flex items-center gap-2 text-xs">
@@ -30,98 +30,344 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <main class="max-w-7xl mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
     <!-- Left: Vertical 9:16 Phone Reel Player -->
-    <section class="lg:col-span-5 flex flex-col items-center space-y-4">
-      <div class="w-full max-w-[340px] rounded-[2rem] p-3 bg-[#1f3324] border-4 border-[#d7ad6c]/60 shadow-2xl">
+    <section class="lg:col-span-4 lg:sticky lg:top-20 flex flex-col items-center space-y-4">
+      <div class="w-full max-w-[330px] rounded-[2rem] p-3 bg-[#1f3324] border-4 border-[#d7ad6c]/60 shadow-2xl">
         <div class="rounded-[1.4rem] overflow-hidden bg-black aspect-[9/16]">
-          <video controls playsinline class="w-full h-full object-cover" poster="/assets/official/elite-gate.webp">
-            <source src="/task3/reel-video" type="video/mp4" />
-            Your browser does not support HTML5 video.
+          <video id="reelPlayer" controls playsinline class="w-full h-full object-cover" poster="/assets/official/elite-gate.webp">
+            <source id="reelSrc" src="/task3/reel-video" type="video/mp4" />
           </video>
         </div>
       </div>
-      <div class="flex gap-3 text-xs">
-        <a href="/task3/reel-video" download="build_my_holiday_ghar_reel.mp4"
-          class="px-4 py-2 rounded-xl bg-[#1f3324] text-[#d7ad6c] font-semibold hover:bg-[#2a4530]">
-          Download Reel (.mp4)
-        </a>
-        <button onclick="rebuildReel()" id="btnRebuild"
-          class="px-4 py-2 rounded-xl border border-[#1f3324]/25 text-[#1f3324] font-semibold hover:bg-white">
-          Re-render Video
+
+      <div class="w-full max-w-[330px] space-y-2 text-xs">
+        <button onclick="renderReel()" id="btnRender"
+          class="w-full py-3 rounded-xl bg-[#1f3324] text-[#d7ad6c] font-semibold hover:bg-[#2a4530] transition shadow">
+          Render Studio Video (.mp4)
         </button>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="/task3/reel-video" download="build_my_holiday_ghar_reel.mp4"
+            class="text-center py-2.5 rounded-xl bg-white border border-[#1f3324]/25 text-[#1f3324] font-semibold hover:bg-[#f4f1ea]">
+            Download MP4
+          </a>
+          <button onclick="document.getElementById('promptSpecBox').classList.toggle('hidden')"
+            class="py-2.5 rounded-xl bg-white border border-[#1f3324]/25 text-[#1f3324] font-semibold hover:bg-[#f4f1ea]">
+            Prompts &amp; Tools
+          </button>
+        </div>
+        <div id="renderStatus" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-center font-medium"></div>
       </div>
     </section>
 
-    <!-- Right: Script, Prompts & Tools Documentation -->
-    <section class="lg:col-span-7 space-y-5">
-      <div class="bg-white rounded-2xl border border-[#e5dfd3] p-6 space-y-3">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Creative Brief Alignment</span>
-        <h1 class="text-2xl font-semibold text-[#1f3324]">Story Arc: Delhi Hustle → Sonipat Gardens</h1>
-        <p class="text-xs text-[#555f58] leading-relaxed">
-          Viewers feel the city fatigue first (0–3.5s hook), transition into peaceful morning coffee overlooking open gardens (3.5–8s), discover <strong>The Elite Estate's 14 themed gardens &amp; 96 Elite Address plots</strong> (8–23s), and finish with the mandatory End Card: <em>"Build My Holiday Ghar. We help you own the land."</em>
-        </p>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px] pt-1">
-          <div class="p-2.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]"><strong>Aspect:</strong> 1080×1920 (9:16)</div>
-          <div class="p-2.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]"><strong>Duration:</strong> 27.5 seconds</div>
-          <div class="p-2.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]"><strong>Voiceover:</strong> Neural TTS (en-IN)</div>
-          <div class="p-2.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]"><strong>Music:</strong> Mixed -15dB Pad</div>
+    <!-- Right: Interactive Studio Controls -->
+    <section class="lg:col-span-8 space-y-5">
+      <!-- Storyline, Voice & Music Controls -->
+      <div class="bg-white rounded-2xl border border-[#e5dfd3] p-5 space-y-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#efeae0] pb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Step 1 · Concept, Voice &amp; Audio</span>
+            <h2 class="text-lg font-semibold text-[#1f3324]">Storyline &amp; AI Narration</h2>
+          </div>
+          <button onclick="aiGenerateScript()" id="btnGenScript"
+            class="px-3 py-1.5 rounded-lg bg-[#1f3324]/10 text-[#1f3324] text-xs font-semibold hover:bg-[#1f3324]/20">
+            AI Rewrite Script (Gemini)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block font-medium text-[#5d665f] mb-1">Brief Story Concept</label>
+            <select id="presetSelect" onchange="applyPreset(this.value)" class="w-full px-3 py-2 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]"></select>
+          </div>
+          <div>
+            <label class="block font-medium text-[#5d665f] mb-1">AI Voiceover Actor</label>
+            <select id="voiceSelect" class="w-full px-3 py-2 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]"></select>
+          </div>
+          <div>
+            <label class="block font-medium text-[#5d665f] mb-1">Music Bed</label>
+            <select id="musicSelect" class="w-full px-3 py-2 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]">
+              <option value="warm_acoustic">Warm Acoustic Pad (-15dB)</option>
+              <option value="soft_piano">Soft Reflective Piano (-15dB)</option>
+              <option value="none">Voiceover Only (No Music)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-[#5d665f] mb-1">Voiceover Script (Auto-timed to video + crossfades)</label>
+          <textarea id="voiceScriptInput" rows="3" class="w-full text-xs leading-relaxed p-3 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]"></textarea>
         </div>
       </div>
 
-      <!-- Timestamped Script -->
-      <div class="bg-white rounded-2xl border border-[#e5dfd3] p-6 space-y-3">
-        <h2 class="text-lg font-semibold text-[#1f3324]">Timestamped Script &amp; Captions</h2>
-        <div class="space-y-2 text-xs">
-          <div class="p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
-            <strong class="text-[#a67c4d]">0.0–3.5s (3-Sec Hook):</strong> "Tired of renting someone else's weekend escape?" <span class="text-[#6d6558]">(AI Delhi twilight traffic scene)</span>
+      <!-- 5-Scene Visual & Caption Composer -->
+      <div class="bg-white rounded-2xl border border-[#e5dfd3] p-5 space-y-4 shadow-sm">
+        <div class="border-b border-[#efeae0] pb-3">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Step 2 · Customize Each Scene (Local Upload / Web Search / Official Renders)</span>
+          <h2 class="text-lg font-semibold text-[#1f3324]">5-Scene Visual Timeline + End Card</h2>
+        </div>
+
+        <div id="scenesList" class="space-y-3"></div>
+
+        <!-- Mandatory End Card Preview -->
+        <div class="p-4 rounded-xl bg-[#1f3324] text-white border border-[#d7ad6c]/50 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="text-[10px] uppercase tracking-wider text-[#d7ad6c] font-semibold">Mandatory End Card Headline</label>
+            <input id="endTitleInput" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-black/30 border border-white/20 text-white" />
           </div>
-          <div class="p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
-            <strong class="text-[#a67c4d]">3.5–8.0s (The Escape):</strong> "Close your eyes to the rush — imagine waking up in silence on land that is truly yours." <span class="text-[#6d6558]">(AI morning coffee terrace scene)</span>
-          </div>
-          <div class="p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
-            <strong class="text-[#a67c4d]">8.0–19.0s (One Prastha Reveal):</strong> "Welcome to The Elite Estate — 14 themed gardens &amp; Harmony Garden. Own a 90 to 179 sq yd plot at The Elite Address." <span class="text-[#6d6558]">(Verified oneprastha.com renders)</span>
-          </div>
-          <div class="p-3 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3]">
-            <strong class="text-[#a67c4d]">19.0–23.0s (Within Reach):</strong> "10,000 sq ft clubhouse · HRERA Registered · EOI till 27 Dec 2026 (Rs 2L queue / Rs 10L assured)."
-          </div>
-          <div class="p-3 rounded-xl bg-[#1f3324] text-white border border-[#d7ad6c]/40">
-            <strong class="text-[#d7ad6c]">23.0–27.5s (End Card):</strong> "Build My Holiday Ghar. We help you own the land." + CTA: Sector 91, Sonipat · DM 'GARDENS' or visit oneprastha.com
+          <div>
+            <label class="text-[10px] uppercase tracking-wider text-[#d7ad6c] font-semibold">End Card CTA</label>
+            <input id="endCtaInput" type="text" class="mt-1 w-full px-3 py-2 rounded-lg bg-black/30 border border-white/20 text-white" />
           </div>
         </div>
       </div>
 
-      <!-- Exact Prompts & Tools Used -->
-      <div class="bg-white rounded-2xl border border-[#e5dfd3] p-6 space-y-3">
-        <h2 class="text-lg font-semibold text-[#1f3324]">Prompts &amp; Tools Used</h2>
-        <div class="space-y-2.5 text-xs text-[#3b443d]">
-          <div class="p-3 rounded-xl bg-[#fcfbf8] border border-[#e5dfd3]">
-            <div class="font-semibold text-[#1f3324]">1. Visual Generation (Nano Banana + oneprastha.com Renders)</div>
-            <p class="mt-1 italic text-[#555f58]">"Vertical 9:16 photorealistic cinematic image: Delhi evening bumper-to-bumper traffic blur with warm taillights..." + "Calm Indian family member on sunlit terrace holding coffee transitioning into golden morning gardens..."</p>
-          </div>
-          <div class="p-3 rounded-xl bg-[#fcfbf8] border border-[#e5dfd3]">
-            <div class="font-semibold text-[#1f3324]">2. AI Voiceover &amp; Audio Mix (edge-tts + numpy + FFmpeg)</div>
-            <p class="mt-1 text-[#555f58]">Indian English neural voice (<code class="bg-[#f4f1ea] px-1 rounded">en-IN-NeerjaNeural</code>) layered over synthesized warm acoustic chord bed (<code class="bg-[#f4f1ea] px-1 rounded">Cmaj9 → Am9 → Fmaj9 → G6</code>) + Pillow Ken Burns motion frames compiled to H.264 MP4.</p>
-          </div>
-        </div>
+      <!-- Prompts & Tools Spec (Toggleable) -->
+      <div id="promptSpecBox" class="hidden bg-white rounded-2xl border border-[#e5dfd3] p-5 space-y-2 text-xs text-[#3b443d]">
+        <h3 class="text-base font-semibold text-[#1f3324]">Tools &amp; Prompts Architecture</h3>
+        <p><strong>1. Visuals:</strong> Local User Uploads + Live Openverse/Wikimedia Web Image Search + Verified <code class="bg-[#f4f1ea] px-1 rounded">oneprastha.com</code> Renders + Nano Banana AI scenes.</p>
+        <p><strong>2. Narration &amp; Audio:</strong> <code class="bg-[#f4f1ea] px-1 rounded">edge-tts</code> neural voices (en-IN/hi-IN) auto-probed for exact duration + synthesized acoustic chord bed mixed via FFmpeg.</p>
+        <p><strong>3. Compositor:</strong> 1080×1920 24fps H.264 MP4 with cosine-eased Ken Burns motion, 0.45s cross-dissolve transitions, progress bar, and safe-zone captions.</p>
       </div>
     </section>
   </main>
 
+  <!-- Web / Official Image Picker Modal -->
+  <div id="pickerModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-[#d7ad6c]">
+      <div class="bg-[#1f3324] text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-widest text-[#d7ad6c]">Visual Picker</div>
+          <div class="text-sm font-semibold" id="pickerTitle">Choose Photo for Scene 1</div>
+        </div>
+        <button onclick="closePicker()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs">Close ✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto text-xs">
+        <!-- Search Web Images OR Paste Direct URL -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="flex gap-2">
+            <input id="webSearchQuery" type="text" placeholder="Search Web (e.g. Delhi traffic, Goa beach, garden)"
+              onkeydown="if(event.key==='Enter') searchWeb()"
+              class="flex-1 px-3 py-2 rounded-lg border border-[#d9d2c4]" />
+            <button onclick="searchWeb()" id="btnWebSearch" class="px-3.5 py-2 rounded-lg bg-[#1f3324] text-[#d7ad6c] font-semibold">Search Web</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="directUrlInput" type="url" placeholder="Or paste any Google/Web Image URL (https://...)"
+              class="flex-1 px-3 py-2 rounded-lg border border-[#d9d2c4]" />
+            <button onclick="applyDirectUrl()" class="px-3.5 py-2 rounded-lg border border-[#1f3324] text-[#1f3324] font-semibold">Use URL</button>
+          </div>
+        </div>
+
+        <div id="webResultsArea" class="space-y-2 hidden">
+          <div class="font-semibold text-[#1f3324]">Web Photo Results (Click any photo to apply)</div>
+          <div id="webResultsGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-semibold text-[#1f3324]">Verified One Prastha Gallery &amp; Renders (Click to apply)</div>
+          <div id="officialPoolGrid" class="grid grid-cols-4 sm:grid-cols-5 gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    async function rebuildReel() {
-      const btn = document.getElementById('btnRebuild');
-      btn.textContent = 'Rendering MP4...';
-      btn.disabled = true;
+    let studioState = null;
+    let pickerSceneIdx = 0;
+
+    function resolveThumbUrl(rel) {
+      if (rel.startsWith('03_Build_My_Holiday_Ghar_Reel/assets/')) {
+        return '/reel-assets/' + rel.replace('03_Build_My_Holiday_Ghar_Reel/assets/', '') + '?t=' + Date.now();
+      }
+      if (rel.startsWith('assets/')) return '/' + rel;
+      return '/assets/' + rel;
+    }
+
+    function renderUI() {
+      const cfg = studioState.config;
+      const pSel = document.getElementById('presetSelect');
+      pSel.innerHTML = Object.entries(studioState.presets).map(([k, label]) =>
+        `<option value="${k}" ${k === cfg.preset_key ? 'selected' : ''}>${label}</option>`
+      ).join('');
+
+      const vSel = document.getElementById('voiceSelect');
+      vSel.innerHTML = studioState.voices.map(v =>
+        `<option value="${v.id}" ${v.id === cfg.voice_id ? 'selected' : ''}>${v.label}</option>`
+      ).join('');
+
+      document.getElementById('musicSelect').value = cfg.music_mood || 'warm_acoustic';
+      document.getElementById('voiceScriptInput').value = cfg.voiceover_script || '';
+      document.getElementById('endTitleInput').value = (cfg.endcard_title || '').replace(/\n/g, ' ');
+      document.getElementById('endCtaInput').value = cfg.endcard_cta || '';
+
+      document.getElementById('scenesList').innerHTML = cfg.scenes.map((sc, i) => `
+        <div class="p-3.5 rounded-xl bg-[#f9f8f4] border border-[#e5dfd3] grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+          <div class="md:col-span-3 flex items-center gap-3">
+            <img src="${resolveThumbUrl(sc.image)}" class="w-16 h-24 rounded-lg object-cover border border-[#d9d2c4] bg-[#1f3324] shrink-0" />
+            <div class="text-[11px] min-w-0">
+              <div class="font-semibold text-[#1f3324]">Scene ${i + 1}</div>
+              <div class="text-[#a67c4d] truncate">${sc.source_label || 'Image'}</div>
+              <div class="text-[#6d6558]">${sc.duration}s</div>
+            </div>
+          </div>
+          <div class="md:col-span-6 space-y-1.5 text-xs">
+            <input type="text" value="${sc.eyebrow.replace(/"/g, '&quot;')}" onchange="studioState.config.scenes[${i}].eyebrow=this.value"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-[#d9d2c4] bg-white text-[11px] font-semibold text-[#a67c4d]" />
+            <input type="text" value="${sc.caption.replace(/"/g, '&quot;')}" onchange="studioState.config.scenes[${i}].caption=this.value"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-[#d9d2c4] bg-white text-xs text-[#1f3324]" />
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-1.5 text-[11px]">
+            <label class="cursor-pointer text-center px-2.5 py-1.5 rounded-lg bg-[#1f3324] text-[#d7ad6c] font-semibold hover:bg-[#2a4530]">
+              Upload Local Photo
+              <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="uploadSceneFile(${i}, this)" />
+            </label>
+            <button onclick="openPicker(${i})" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#d9d2c4] text-[#1f3324] font-semibold hover:bg-[#f4f1ea]">
+              Web / Google / Official
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('officialPoolGrid').innerHTML = (studioState.official_pool || []).map(rel => `
+        <button onclick="selectAsset('${rel}', 'Official One Prastha')" class="rounded-lg overflow-hidden border border-[#e5dfd3] hover:border-[#a67c4d] aspect-[4/3]">
+          <img src="/${rel}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/task3/state');
+      studioState = await res.json();
+      renderUI();
+    }
+
+    async function applyPreset(key) {
+      const res = await fetch('/api/task3/apply-preset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ preset_key: key })
+      });
+      studioState.config = (await res.json()).config;
+      renderUI();
+    }
+
+    async function uploadSceneFile(sceneIdx, input) {
+      if (!input.files || !input.files[0]) return;
+      const form = new FormData();
+      form.append('scene_idx', String(sceneIdx));
+      form.append('file', input.files[0]);
+      const res = await fetch('/api/task3/upload-scene-image', { method: 'POST', body: form });
+      if (!res.ok) return alert('Could not upload image');
+      studioState.config = (await res.json()).config;
+      renderUI();
+    }
+
+    function openPicker(idx) {
+      pickerSceneIdx = idx;
+      document.getElementById('pickerTitle').textContent = `Choose Photo for Scene ${idx + 1}`;
+      document.getElementById('pickerModal').classList.remove('hidden');
+    }
+    function closePicker() {
+      document.getElementById('pickerModal').classList.add('hidden');
+    }
+
+    async function searchWeb() {
+      const q = document.getElementById('webSearchQuery').value.trim();
+      if (!q) return;
+      const btn = document.getElementById('btnWebSearch');
+      btn.textContent = '...'; btn.disabled = true;
       try {
-        await fetch('/api/task3/rebuild', { method: 'POST' });
-        window.location.reload();
+        const res = await fetch('/api/task3/search-web-images', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q })
+        });
+        const items = (await res.json()).results || [];
+        document.getElementById('webResultsArea').classList.remove('hidden');
+        document.getElementById('webResultsGrid').innerHTML = items.length
+          ? items.map(it => `
+              <button onclick="selectAsset('${it.url.replace(/'/g, "\\'")}', '${it.source}')" class="rounded-lg overflow-hidden border border-[#e5dfd3] hover:border-[#a67c4d] text-left bg-[#fcfbf8]">
+                <img src="${it.thumb}" class="w-full h-24 object-cover" />
+                <div class="p-1 text-[10px] truncate text-[#555f58]">${it.title}</div>
+              </button>
+            `).join('')
+          : '<div class="col-span-4 text-[#6d6558]">No results found — try broader words like "delhi traffic" or "beach sunset".</div>';
       } finally {
-        btn.textContent = 'Re-render Video';
+        btn.textContent = 'Search Web'; btn.disabled = false;
+      }
+    }
+
+    async function applyDirectUrl() {
+      const u = document.getElementById('directUrlInput').value.trim();
+      if (!u) return;
+      await selectAsset(u, 'Direct Image URL');
+    }
+
+    async function selectAsset(urlOrRel, label) {
+      const res = await fetch('/api/task3/set-scene-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scene_idx: pickerSceneIdx, image_url_or_rel: urlOrRel, label })
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        return alert(err.detail || 'Could not load image URL');
+      }
+      studioState.config = (await res.json()).config;
+      closePicker();
+      renderUI();
+    }
+
+    async function aiGenerateScript() {
+      const btn = document.getElementById('btnGenScript');
+      btn.textContent = 'Writing with Gemini...'; btn.disabled = true;
+      try {
+        const concept = document.getElementById('presetSelect').selectedOptions[0].textContent;
+        const res = await fetch('/api/task3/generate-script', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ concept })
+        });
+        studioState.config = (await res.json()).config;
+        renderUI();
+      } finally {
+        btn.textContent = 'AI Rewrite Script (Gemini)'; btn.disabled = false;
+      }
+    }
+
+    async function renderReel() {
+      const btn = document.getElementById('btnRender');
+      const st = document.getElementById('renderStatus');
+      btn.textContent = 'Rendering 1080×1920 Cinema MP4... (~35s)';
+      btn.disabled = true;
+      st.classList.remove('hidden');
+      st.textContent = 'Mixing neural voiceover, music & crossfade scenes...';
+      try {
+        const res = await fetch('/api/task3/rebuild', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            voice_id: document.getElementById('voiceSelect').value,
+            music_mood: document.getElementById('musicSelect').value,
+            voiceover_script: document.getElementById('voiceScriptInput').value,
+            scenes: studioState.config.scenes,
+            endcard_title: document.getElementById('endTitleInput').value.replace('. ', '.\n'),
+            endcard_cta: document.getElementById('endCtaInput').value
+          })
+        });
+        const data = await res.json();
+        const player = document.getElementById('reelPlayer');
+        document.getElementById('reelSrc').src = `/task3/reel-video?t=${Date.now()}`;
+        player.load();
+        st.textContent = `Rendered cleanly (${(data.size_bytes / 1048576).toFixed(1)} MB MP4) ✓`;
+      } finally {
+        btn.textContent = 'Render Studio Video (.mp4)';
         btn.disabled = false;
       }
     }
+
+    loadState();
   </script>
 </body>
 </html>
-

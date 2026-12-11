@@ -57,6 +57,11 @@ app = FastAPI(title="One Prastha · AI Growth Suite", version="1.0.0")
 
 app.mount("/assets", StaticFiles(directory=str(ROOT_DIR / "assets")), name="assets")
 app.mount(
+    "/reel-assets",
+    StaticFiles(directory=str(ROOT_DIR / "03_Build_My_Holiday_Ghar_Reel" / "assets")),
+    name="reel_assets",
+)
+app.mount(
     "/task1/carousel",
     StaticFiles(directory=str(ROOT_DIR / "01_Social_Media_AI_Agent" / "outputs" / "carousel")),
     name="task1_carousel",
@@ -423,10 +428,108 @@ def task3_reel_video() -> FileResponse:
     return FileResponse(mp4, media_type="video/mp4", filename="build_my_holiday_ghar_reel.mp4")
 
 
+@app.get("/api/task3/state")
+def api_task3_state() -> dict:
+    from shared.image_engine import list_verified_official_pool
+
+    return {
+        "config": reel_builder.load_config(),
+        "voices": reel_builder.VOICES,
+        "presets": {k: v["label"] for k, v in reel_builder.STORY_PRESETS.items()},
+        "official_pool": [f"assets/{p}" for p in list_verified_official_pool()],
+    }
+
+
+class PresetReq(BaseModel):
+    preset_key: str
+
+
+@app.post("/api/task3/apply-preset")
+def api_task3_preset(req: PresetReq) -> dict:
+    try:
+        return {"config": reel_builder.apply_preset(req.preset_key)}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/task3/upload-scene-image")
+async def api_task3_upload_scene(
+    scene_idx: int = Form(...),
+    file: UploadFile = File(...),
+) -> dict:
+    raw = await file.read()
+    if not raw or len(raw) > 12 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="Image must be non-empty and under 12 MB.")
+    try:
+        cfg = reel_builder.save_uploaded_scene_image(scene_idx, raw, file.filename or "scene.jpg")
+        return {"config": cfg}
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=400, detail=f"Invalid image: {exc}") from exc
+
+
+class WebSearchReq(BaseModel):
+    query: str
+
+
+@app.post("/api/task3/search-web-images")
+def api_task3_web_search(req: WebSearchReq) -> dict:
+    return {"results": reel_builder.search_web_images(req.query)}
+
+
+class SetSceneImgReq(BaseModel):
+    scene_idx: int
+    image_url_or_rel: str
+    label: str = ""
+
+
+@app.post("/api/task3/set-scene-image")
+def api_task3_set_scene_image(req: SetSceneImgReq) -> dict:
+    try:
+        cfg = reel_builder.set_scene_image_from_url_or_asset(
+            req.scene_idx, req.image_url_or_rel, req.label
+        )
+        return {"config": cfg}
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+class GenScriptReq(BaseModel):
+    concept: str
+    api_key: Optional[str] = None
+
+
+@app.post("/api/task3/generate-script")
+def api_task3_generate_script(req: GenScriptReq) -> dict:
+    return reel_builder.generate_script_with_gemini(req.concept, api_key_override=req.api_key)
+
+
+class RebuildReelReq(BaseModel):
+    voice_id: Optional[str] = None
+    music_mood: Optional[str] = None
+    voiceover_script: Optional[str] = None
+    scenes: Optional[list[dict]] = None
+    endcard_title: Optional[str] = None
+    endcard_cta: Optional[str] = None
+
+
 @app.post("/api/task3/rebuild")
-def api_task3_rebuild() -> dict:
-    mp4 = reel_builder.build_reel()
-    return {"ok": True, "size_bytes": mp4.stat().st_size}
+def api_task3_rebuild(req: Optional[RebuildReelReq] = None) -> dict:
+    override: dict = {}
+    if req is not None:
+        if req.voice_id:
+            override["voice_id"] = req.voice_id
+        if req.music_mood:
+            override["music_mood"] = req.music_mood
+        if req.voiceover_script is not None:
+            override["voiceover_script"] = req.voiceover_script
+        if req.scenes is not None:
+            override["scenes"] = req.scenes
+        if req.endcard_title is not None:
+            override["endcard_title"] = req.endcard_title
+        if req.endcard_cta is not None:
+            override["endcard_cta"] = req.endcard_cta
+    mp4 = reel_builder.build_reel(override or None)
+    return {"ok": True, "size_bytes": mp4.stat().st_size, "config": reel_builder.load_config()}
 
 
 @app.get("/presentation", response_class=HTMLResponse)

@@ -7,4 +7,6 @@ data/*.db
 data/*.csv
 assets/custom/
 assets/ai_generated/
+03_Build_My_Holiday_Ghar_Reel/assets/custom/
+03_Build_My_Holiday_Ghar_Reel/assets/web/
 03_Build_My_Holiday_Ghar_Reel/outputs/reel_video_only.mp4
