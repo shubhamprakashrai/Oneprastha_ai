@@ -490,7 +490,13 @@ def generate_hook_variants(api_key_override: str | None = None) -> dict[str, Any
         api_key_override=api_key_override,
         fast_mode=True,
     )
-    hooks = res["data"].get("hooks", fallback["hooks"])[:3]
+    raw_data = res["data"]
+    if isinstance(raw_data, list):
+        hooks = raw_data[:3]
+    elif isinstance(raw_data, dict):
+        hooks = raw_data.get("hooks", fallback["hooks"])[:3]
+    else:
+        hooks = fallback["hooks"]
     for h in hooks:
         h["eyebrow"] = audit_copy(h.get("eyebrow", ""), require_rera_if_mentioned=False)["sanitized_text"]
         h["caption"] = audit_copy(h.get("caption", ""), require_rera_if_mentioned=False)["sanitized_text"]
