@@ -52,6 +52,32 @@
       </div>
     </section>
 
+    <!-- Business Intelligence: EOI Pipeline Intent Bar -->
+    <section class="bg-[#1f3324] text-white rounded-2xl p-4 grid grid-cols-1 md:grid-cols-4 gap-4 text-xs border border-[#d7ad6c]/40">
+      <div>
+        <div class="text-[10px] uppercase tracking-wider text-[#d7ad6c] font-semibold">EOI Rs 10L Assured Pool</div>
+        <div id="eoi10LVal" class="text-lg font-semibold mt-0.5">₹0 Lakh</div>
+      </div>
+      <div>
+        <div class="text-[10px] uppercase tracking-wider text-[#d7ad6c] font-semibold">EOI Rs 2L Queue Pool</div>
+        <div id="eoi2LVal" class="text-lg font-semibold mt-0.5">₹0 Lakh</div>
+      </div>
+      <div>
+        <div class="text-[10px] uppercase tracking-wider text-[#d7ad6c] font-semibold">Site Visits Scheduled</div>
+        <div id="visitsCount" class="text-lg font-semibold mt-0.5">0 Visits</div>
+      </div>
+      <div class="flex items-center justify-end">
+        <button onclick="document.getElementById('crmPromptModal').classList.toggle('hidden')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#d7ad6c] font-semibold">
+          Inspect Scoring Prompt
+        </button>
+      </div>
+    </section>
+
+    <div id="crmPromptModal" class="hidden bg-[#162319] text-[#e7e5dd] rounded-2xl p-4 text-[11px] border border-[#d7ad6c]/40 space-y-1">
+      <div class="text-[#d7ad6c] font-semibold uppercase">Gemini 3.5 Flash-Lite Scoring Rubric &amp; Guardrails</div>
+      <p>Hot (80–100): Rs 10L assured EOI or Rs 2L queue + confirmed site visit · Warm (55–79): Rs 2L EOI or specific 90–179 sq yd preference · Cold (&lt;55): Exploring without timeline. All instant thank-you replies pass <code>audit_copy()</code> before logging.</p>
+    </div>
+
     <!-- Toolbar -->
     <section class="bg-white rounded-2xl border border-[#e5dfd3] p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap gap-2 text-xs">
@@ -122,6 +148,13 @@
       document.getElementById('kpiHot').textContent = allLeads.filter(l => l.ai_tag === 'Hot').length;
       document.getElementById('kpiWarm').textContent = allLeads.filter(l => l.ai_tag === 'Warm').length;
       document.getElementById('kpiCold').textContent = allLeads.filter(l => l.ai_tag === 'Cold').length;
+
+      const c10 = allLeads.filter(l => (l.budget || '').toLowerCase().includes('10 lakh')).length;
+      const c2 = allLeads.filter(l => (l.budget || '').toLowerCase().includes('2 lakh')).length;
+      const vis = allLeads.filter(l => (l.site_visit_time || '').trim()).length;
+      document.getElementById('eoi10LVal').textContent = `₹${c10 * 10} Lakh (${c10} leads)`;
+      document.getElementById('eoi2LVal').textContent = `₹${c2 * 2} Lakh (${c2} leads)`;
+      document.getElementById('visitsCount').textContent = `${vis} Confirmed`;
 
       const list = filterTag === 'All' ? allLeads : allLeads.filter(l => l.ai_tag === filterTag);
       const active = list.find(l => l.id === selectedId) || list[0];

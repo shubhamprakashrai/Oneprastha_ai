@@ -62,8 +62,21 @@
           class="text-xs px-3.5 py-2 rounded-lg bg-amber-50 text-[#8c5c28] border border-amber-200 hover:bg-amber-100 font-medium transition">
           Test Guardrail ("greens" / Fake Price)
         </button>
+        <button onclick="document.getElementById('promptInspectorBox').classList.toggle('hidden')"
+          class="text-xs px-3 py-2 rounded-lg bg-[#1f3324] text-[#d7ad6c] font-semibold hover:bg-[#2a4530] transition">
+          Inspect Prompts
+        </button>
       </div>
     </section>
+
+    <div id="promptInspectorBox" class="hidden rounded-2xl bg-[#162319] text-[#e7e5dd] p-5 text-[11px] space-y-2 border border-[#d7ad6c]/40">
+      <div class="flex items-center justify-between">
+        <span class="text-[#d7ad6c] font-semibold uppercase tracking-wider">Exact Prompts &amp; Model Telemetry</span>
+        <button onclick="document.getElementById('promptInspectorBox').classList.add('hidden')" class="text-white/70 hover:text-white">Close ✕</button>
+      </div>
+      <div><strong>Active IG Prompt:</strong> <span id="igPromptPreview" class="text-white/85"></span></div>
+      <div><strong>System Guardrail Anchor:</strong> <span class="text-white/85">Reads <code>shared/brand_knowledge.json</code> · enforces "gardens" (blocks "greens") · blocks non-EOI price figures · requires HRERA-PKL-SNP-785-2025 / 899-2026 when RERA is cited.</span></div>
+    </div>
 
     <div id="guardrailAlert" class="hidden rounded-xl p-4 border text-xs"></div>
 
@@ -302,11 +315,28 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Deliverable 3 · Human-in-the-Loop Gate</span>
-          <h2 class="text-lg font-semibold text-[#1f3324]">Approval Audit Log &amp; Compliance Trail</h2>
+          <h2 class="text-lg font-semibold text-[#1f3324]">Approval Audit Log &amp; Slack Notification Preview</h2>
         </div>
-        <button onclick="exportAuditCSV()" class="text-xs px-3.5 py-1.5 rounded-lg border border-[#1f3324]/25 text-[#1f3324] hover:bg-[#f4f1ea] transition">
-          Download Approval Sheet (.csv)
-        </button>
+        <div class="flex gap-2">
+          <button onclick="document.getElementById('slackCardPreview').classList.toggle('hidden')" class="text-xs px-3.5 py-1.5 rounded-lg bg-[#1f3324]/10 text-[#1f3324] font-semibold hover:bg-[#1f3324]/20 transition">
+            Slack Card Preview
+          </button>
+          <button onclick="exportAuditCSV()" class="text-xs px-3.5 py-1.5 rounded-lg border border-[#1f3324]/25 text-[#1f3324] hover:bg-[#f4f1ea] transition">
+            Download Approval Sheet (.csv)
+          </button>
+        </div>
+      </div>
+      <!-- Realistic Slack Interactive Approval Card -->
+      <div id="slackCardPreview" class="hidden rounded-xl border-l-4 border-[#1f3324] bg-[#f8f7f4] p-4 text-xs space-y-2 border border-[#e5dfd3]">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-[#1f3324]">#oneprastha-social-approvals · 09:15 AM Daily Digest</span>
+          <span class="text-[10px] text-[#6d6558]">Slack Interactive Bot</span>
+        </div>
+        <p class="text-[#3b443d]"><strong>One Prastha AI Agent:</strong> 1 IG Carousel (5 slides) + 3 High-Risk RERA/EOI DMs ready for your sign-off. Guardrails: <strong>PASSED ✓</strong></p>
+        <div class="flex gap-2 pt-1">
+          <button onclick="decide('ig_post','approve')" class="px-3 py-1 rounded bg-[#1f3324] text-[#d7ad6c] font-semibold text-[11px]">✓ Approve IG Post</button>
+          <button onclick="decide('dm_reply','approve')" class="px-3 py-1 rounded bg-white border border-[#1f3324]/25 text-[#1f3324] font-semibold text-[11px]">✓ Approve Selected DM</button>
+        </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
@@ -471,6 +501,7 @@
       }
 
       const ig = currentState.ig_post;
+      document.getElementById('igPromptPreview').textContent = ig.prompt_used || '';
       document.getElementById('igTitle').textContent = ig.title;
       document.getElementById('igLayoutBadge').textContent = `Layout: ${ig.layout_style || 'editorial_bottom'}`;
       document.getElementById('igCaption').value = ig.caption;

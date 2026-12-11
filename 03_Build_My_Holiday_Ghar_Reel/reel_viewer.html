@@ -69,10 +69,16 @@
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#a67c4d]">Step 1 · Concept, Voice &amp; Audio</span>
             <h2 class="text-lg font-semibold text-[#1f3324]">Storyline &amp; AI Narration</h2>
           </div>
-          <button onclick="aiGenerateScript()" id="btnGenScript"
-            class="px-3 py-1.5 rounded-lg bg-[#1f3324]/10 text-[#1f3324] text-xs font-semibold hover:bg-[#1f3324]/20">
-            AI Rewrite Script (Gemini)
-          </button>
+          <div class="flex gap-2">
+            <button onclick="generateHookVariants()" id="btnHooks"
+              class="px-3 py-1.5 rounded-lg border border-[#a67c4d]/40 bg-amber-50 text-[#8a5d26] text-xs font-semibold hover:bg-amber-100">
+              3-Sec Hook A/B Tester
+            </button>
+            <button onclick="aiGenerateScript()" id="btnGenScript"
+              class="px-3 py-1.5 rounded-lg bg-[#1f3324]/10 text-[#1f3324] text-xs font-semibold hover:bg-[#1f3324]/20">
+              AI Rewrite Script (Gemini)
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
@@ -97,6 +103,11 @@
         <div>
           <label class="block text-xs font-medium text-[#5d665f] mb-1">Voiceover Script (Auto-timed to video + crossfades)</label>
           <textarea id="voiceScriptInput" rows="3" class="w-full text-xs leading-relaxed p-3 rounded-xl border border-[#d9d2c4] bg-[#fcfbf8]"></textarea>
+        </div>
+
+        <div id="hookVariantsBox" class="hidden rounded-xl bg-[#f9f8f4] border border-[#e5dfd3] p-3.5 space-y-2 text-xs">
+          <div class="font-semibold text-[#1f3324]">Performance Marketing: 3-Second Hook A/B Variants (Click to apply to Scene 1)</div>
+          <div id="hookVariantsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
         </div>
       </div>
 
@@ -334,6 +345,38 @@
       } finally {
         btn.textContent = 'AI Rewrite Script (Gemini)'; btn.disabled = false;
       }
+    }
+
+    async function generateHookVariants() {
+      const btn = document.getElementById('btnHooks');
+      btn.textContent = 'Testing Hooks...'; btn.disabled = true;
+      try {
+        const res = await fetch('/api/task3/hook-variants', { method: 'POST' });
+        const data = await res.json();
+        const box = document.getElementById('hookVariantsBox');
+        box.classList.remove('hidden');
+        document.getElementById('hookVariantsGrid').innerHTML = (data.hooks || []).map(h => `
+          <div class="p-3 rounded-xl bg-white border border-[#e5dfd3] flex flex-col justify-between space-y-2">
+            <div>
+              <div class="text-[10px] font-semibold uppercase text-[#a67c4d]">${h.angle}</div>
+              <div class="font-semibold text-[#1f3324] mt-1">"${h.caption}"</div>
+              <div class="text-[11px] text-[#5d665f] mt-1">${h.why_it_works}</div>
+            </div>
+            <button onclick="applyHookToScene1('${h.eyebrow.replace(/'/g, "\\'")}', '${h.caption.replace(/'/g, "\\'")}')"
+              class="w-full py-1.5 rounded-lg bg-[#1f3324] text-[#d7ad6c] text-[11px] font-semibold">
+              Apply to Scene 1 →
+            </button>
+          </div>
+        `).join('');
+      } finally {
+        btn.textContent = '3-Sec Hook A/B Tester'; btn.disabled = false;
+      }
+    }
+
+    function applyHookToScene1(eyebrow, caption) {
+      studioState.config.scenes[0].eyebrow = eyebrow;
+      studioState.config.scenes[0].caption = caption;
+      renderUI();
     }
 
     async function renderReel() {

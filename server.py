@@ -503,6 +503,39 @@ def api_task3_generate_script(req: GenScriptReq) -> dict:
     return reel_builder.generate_script_with_gemini(req.concept, api_key_override=req.api_key)
 
 
+@app.post("/api/task3/hook-variants")
+def api_task3_hook_variants() -> dict:
+    return reel_builder.generate_hook_variants()
+
+
+@app.get("/api/system/health")
+def api_system_health() -> dict:
+    from datetime import date
+    import imageio_ffmpeg
+
+    crm_service.init_db()
+    leads = crm_service.list_leads()
+    eoi_10l = sum(1 for l in leads if "10 lakh" in (l.get("budget") or "").lower())
+    eoi_2l = sum(1 for l in leads if "2 lakh" in (l.get("budget") or "").lower())
+    visits = sum(1 for l in leads if (l.get("site_visit_time") or "").strip())
+    days_left = max(0, (date(2026, 12, 27) - date.today()).days)
+
+    guardrail_ok = not audit_copy("Lush greens at Rs 1.5 Cr")["passed"] and audit_copy("14 themed gardens")["passed"]
+    reel_exists = (ROOT_DIR / "03_Build_My_Holiday_Ghar_Reel" / "outputs" / "build_my_holiday_ghar_reel.mp4").exists()
+
+    return {
+        "gemini": get_gemini_status(),
+        "guardrails_active": guardrail_ok,
+        "sqlite_leads_count": len(leads),
+        "eoi_10l_count": eoi_10l,
+        "eoi_2l_count": eoi_2l,
+        "visits_booked": visits,
+        "eoi_days_left": days_left,
+        "ffmpeg_ready": bool(imageio_ffmpeg.get_ffmpeg_exe()),
+        "reel_mp4_ready": reel_exists,
+    }
+
+
 class RebuildReelReq(BaseModel):
     voice_id: Optional[str] = None
     music_mood: Optional[str] = None

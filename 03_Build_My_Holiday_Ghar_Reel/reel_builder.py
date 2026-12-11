@@ -452,6 +452,51 @@ def generate_script_with_gemini(concept: str, api_key_override: str | None = Non
     return {"config": cfg, "provider": res["provider"], "model": res["model"], "guardrail_passed": vo_audit["passed"]}
 
 
+def generate_hook_variants(api_key_override: str | None = None) -> dict[str, Any]:
+    """Generate 3 distinct 0-3 second Reel hook variants for A/B testing."""
+    fallback = {
+        "hooks": [
+            {
+                "angle": "Pain Hook (City Fatigue)",
+                "eyebrow": "6:30 PM · DELHI NCR",
+                "caption": "Tired of renting someone else's weekend escape?",
+                "why_it_works": "Hits Friday-evening traffic frustration of 32-50 NCR professionals in 2 seconds.",
+            },
+            {
+                "angle": "Aspiration Hook (Freedom)",
+                "eyebrow": "YOUR OWN LAND · 45 MIN FROM DELHI",
+                "caption": "What if your weekend escape belonged to your family forever?",
+                "why_it_works": "Shifts mindset from hotel stays to multi-generational land ownership.",
+            },
+            {
+                "angle": "Family & Parents Hook",
+                "eyebrow": "14 THEMED GARDENS · SONIPAT",
+                "caption": "Where do your parents walk peacefully without traffic noise?",
+                "why_it_works": "Triggers warm emotional responsibility for parents & kids.",
+            },
+        ]
+    }
+    prompt = (
+        "Generate 3 distinct 0-3 second Instagram Reel opening hooks for 'Build My Holiday Ghar' by One Prastha "
+        "(The Elite Estate, Sector 91, Sonipat — 14 themed gardens, 96 plots at The Elite Address). "
+        "Angles: (1) Pain Hook, (2) Aspiration Hook, (3) Family/Parents Hook. "
+        "Rules: Say 'gardens' never 'greens'. Zero invented prices.\n"
+        "Return strict JSON: hooks (array of 3 objects with angle, eyebrow, caption, why_it_works)."
+    )
+    res = generate_with_gemini(
+        system_instruction=build_social_system_prompt(),
+        user_prompt=prompt,
+        fallback_payload=fallback,
+        api_key_override=api_key_override,
+        fast_mode=True,
+    )
+    hooks = res["data"].get("hooks", fallback["hooks"])[:3]
+    for h in hooks:
+        h["eyebrow"] = audit_copy(h.get("eyebrow", ""), require_rera_if_mentioned=False)["sanitized_text"]
+        h["caption"] = audit_copy(h.get("caption", ""), require_rera_if_mentioned=False)["sanitized_text"]
+    return {"hooks": hooks, "provider": res["provider"], "model": res["model"]}
+
+
 def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = (
         ["C:/Windows/Fonts/georgiab.ttf", "C:/Windows/Fonts/arialbd.ttf"]

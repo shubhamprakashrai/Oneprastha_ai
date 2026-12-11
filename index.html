@@ -122,26 +122,64 @@
       </div>
     </section>
 
-    <!-- Verified Facts Strip -->
-    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-5 text-xs text-[#48524a] grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div>
-        <div class="text-[10px] uppercase tracking-wider text-[#a67c4d] font-semibold">Masterplan</div>
-        <div class="font-semibold text-[#1f3324] mt-0.5">64 Acres · 14 Themed Gardens</div>
+    <!-- Verified Facts + EOI Countdown + Growth ROI Strip -->
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-5 space-y-4">
+      <div class="text-xs text-[#48524a] grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-[#a67c4d] font-semibold">Masterplan</div>
+          <div class="font-semibold text-[#1f3324] mt-0.5">64 Acres · 14 Themed Gardens</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-[#a67c4d] font-semibold">The Elite Address</div>
+          <div class="font-semibold text-[#1f3324] mt-0.5">96 Plots · 90–179 Sq Yd</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-[#a67c4d] font-semibold">EOI Deadline (27 Dec 2026)</div>
+          <div id="eoiCountdown" class="font-semibold text-[#1f3324] mt-0.5">Rs 2L Queue · Rs 10L Assured</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-[#a67c4d] font-semibold">HRERA Verified</div>
+          <div class="font-semibold text-[#1f3324] mt-0.5">785-2025 &amp; 899-2026</div>
+        </div>
       </div>
-      <div>
-        <div class="text-[10px] uppercase tracking-wider text-[#a67c4d] font-semibold">The Elite Address</div>
-        <div class="font-semibold text-[#1f3324] mt-0.5">96 Plots · 90–179 Sq Yd</div>
-      </div>
-      <div>
-        <div class="text-[10px] uppercase tracking-wider text-[#a67c4d] font-semibold">EOI Window</div>
-        <div class="font-semibold text-[#1f3324] mt-0.5">Rs 2L Queue · Rs 10L Assured (Till 27 Dec)</div>
-      </div>
-      <div>
-        <div class="text-[10px] uppercase tracking-wider text-[#a67c4d] font-semibold">HRERA Verified</div>
-        <div class="font-semibold text-[#1f3324] mt-0.5">785-2025 &amp; 899-2026</div>
+
+      <!-- Growth Economics & Live System Health -->
+      <div class="pt-3 border-t border-[#efeae0] flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-[11px]">
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-[#f8f6f1] border border-[#e5dfd3] text-[#1f3324]">
+            <strong>Media House Stack:</strong> ~₹9,600/mo · 13+ assets/wk
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#f8f6f1] border border-[#e5dfd3] text-[#1f3324]">
+            <strong>DM Triage SLA:</strong> &lt;15s draft across IG / LI / YT
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#f8f6f1] border border-[#e5dfd3] text-[#1f3324]">
+            <strong>CRM + Voice:</strong> ~2.2s AI tag + 2-min call coverage
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="healthBadges" class="text-[#5d665f]">Checking system health...</span>
+          <button onclick="checkHealth()" class="px-3 py-1 rounded-lg bg-[#1f3324] text-[#d7ad6c] font-semibold hover:bg-[#2a4530]">
+            Run Self-Check
+          </button>
+        </div>
       </div>
     </section>
   </main>
+  <script>
+    async function checkHealth() {
+      const el = document.getElementById('healthBadges');
+      el.textContent = 'Running diagnostics...';
+      try {
+        const r = await fetch('/api/system/health');
+        const h = await r.json();
+        document.getElementById('eoiCountdown').textContent = `${h.eoi_days_left} Days Left · Rs 2L / Rs 10L EOI`;
+        el.innerHTML = `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Gemini: ${h.gemini.configured ? h.gemini.model : 'Fallback'}</span> · <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Guardrails: ${h.guardrails_active ? 'Active ✓' : 'Alert'}</span> · <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">CRM: ${h.sqlite_leads_count} Leads</span> · <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Reel MP4: ${h.reel_mp4_ready ? 'Ready ✓' : 'Pending'}</span>`;
+      } catch {
+        el.textContent = 'Health check failed';
+      }
+    }
+    checkHealth();
+  </script>
 </body>
 </html>
 
